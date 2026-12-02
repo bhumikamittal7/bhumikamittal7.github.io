@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leanify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* A scrolling feature, narrated by Leany. Graphics stay pinned and change as the text scrolls past.
+   Display: Cormorant Garamond (500). Text: Work Sans. Code: IBM Plex Mono. The two fonts of bhumikamittal.in.
+   Colours follow the poster: GT navy for structure and proofs, gold for bad states and counterexamples,
+   green only for the verdict SAFE, red only for the verdict UNSAFE. */
+:root{
+  --bg:#fcfbf8;--ink:#14202e;--navy:#003057;--ink2:#54585A;--line:#e2dfd8;--line2:#c4c0b6;--cell:#e6e3db;--mute:#a09a8d;
+  --gold:#B3A369;--golddk:#857437;--safe:#3B7A57;--unsafe:#A63D40;
+  --serif:"Cormorant Garamond",Garamond,"Iowan Old Style",Georgia,serif;
+  --sans:"Work Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:max(5.5vw,18px);color-scheme:light}
+.dark{--bg:#003057;--ink:#f3f0e8;--navy:#eef2f7;--ink2:#b3c3d2;--line:#1a4a72;--line2:#3f6a8f;--cell:#0d426f;--mute:#7d9ab3;--gold:#B3A369;--golddk:#d4c58f}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1522;--ink:#e9e6df;--navy:#d6e0ec;--ink2:#a5acb6;--line:#243247;--line2:#3d4d68;--cell:#1d2c43;--mute:#66758c;--gold:#c2b47c;--golddk:#d9cb97;color-scheme:dark}
+  .dark{--bg:#003057}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+.dark{background:var(--bg);color:var(--ink)}
+b,strong{font-weight:600}
+p{margin:0 0 .8em}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.9em}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--golddk);outline-offset:3px;border-radius:4px}
+pre{font-size:13px;line-height:1.55;margin:14px 0 0;padding-left:14px;border-left:1.5px solid var(--line2);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink2)}
+
+/* Leany */
+.ly{display:block;overflow:visible}
+.ly .kf{fill:var(--navy)}
+.ly .scr{fill:var(--bg)}
+.ly .k2{fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ly .k3{fill:none;stroke:var(--navy);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ly .bd{fill:var(--bg);stroke:var(--navy);stroke-width:2.6;stroke-linejoin:round}
+.ly .wh{fill:var(--bg);stroke:var(--navy);stroke-width:3}
+.ly .glow{fill:var(--gold)}
+.ly .halo{fill:var(--gold);opacity:.22;transform-box:fill-box;transform-origin:center;animation:halo 2.8s ease-in-out infinite}
+.ly .cheek{fill:var(--gold);opacity:0;transition:opacity .3s}
+.ly .trace{fill:none;stroke:var(--navy);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.ly .chk{fill:none;stroke:var(--line2);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.ly .lean{transform-box:fill-box;transform-origin:50% 93%;transform:rotate(var(--lean,0deg));transition:transform .4s cubic-bezier(.3,.7,.3,1)}
+.ly .bob{animation:bob 3.4s ease-in-out infinite}
+.ly .wheel{transform-box:fill-box;transform-origin:center;transform:rotate(var(--spin,0deg));transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.ly .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.6s infinite}
+.ly .look{transform:translate(var(--lx,0px),var(--lyy,0px));transition:transform .3s}
+.ly .arm-l,.ly .arm-r{transform-box:fill-box;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.ly .arm-l{transform-origin:100% 0%}
+.ly .arm-r{transform-origin:0% 0%}
+.ly .e-h,.ly .e-w,.ly .e-t,.ly .e-p,.ly .m-h,.ly .m-w,.ly .m-t,.ly .m-p{display:none}
+.ly[data-mood=happy] .e-n,.ly[data-mood=happy] .m-n,.ly[data-mood=worried] .e-n,.ly[data-mood=worried] .m-n,
+.ly[data-mood=thinking] .e-n,.ly[data-mood=thinking] .m-n,.ly[data-mood=proud] .e-n,.ly[data-mood=proud] .m-n{display:none}
+.ly[data-mood=happy] .e-h,.ly[data-mood=happy] .m-h,.ly[data-mood=worried] .e-w,.ly[data-mood=worried] .m-w,
+.ly[data-mood=thinking] .e-t,.ly[data-mood=thinking] .m-t,.ly[data-mood=proud] .e-p,.ly[data-mood=proud] .m-p{display:inline}
+.ly[data-mood=happy] .cheek,.ly[data-mood=proud] .cheek{opacity:.55}
+.ly[data-mood=happy] .arm-l{transform:rotate(62deg)}
+.ly[data-mood=happy] .arm-r{transform:rotate(-62deg)}
+.ly[data-mood=worried] .arm-l{transform:rotate(128deg)}
+.ly[data-mood=worried] .arm-r{transform:rotate(-128deg)}
+.ly[data-mood=worried] .lean{transform:rotate(calc(var(--lean,0deg) - 5deg))}
+.ly[data-mood=thinking] .arm-r{transform:rotate(-120deg)}
+.ly[data-mood=thinking] .lean{transform:rotate(calc(var(--lean,0deg) + 4deg))}
+.ly[data-mood=proud] .chk{stroke:var(--gold)}
+.ly[data-mood=proud] .arm-r{transform:rotate(-62deg)}
+.ly.wave .arm-r{animation:wave .4s ease-in-out 5 alternate}
+.ly.point .arm-l{transform:rotate(70deg)}
+@keyframes halo{50%{opacity:.5;transform:scale(1.35)}}
+@keyframes bob{50%{transform:translateY(-1.8px)}}
+@keyframes blink{0%,95.5%,100%{transform:scaleY(1)}97.7%{transform:scaleY(.1)}}
+@keyframes wave{from{transform:rotate(-95deg)}to{transform:rotate(-140deg)}}
+
+/* cover */
+.cover{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:clamp(18px,3vh,34px) var(--pad) 0;overflow:hidden}
+.cover h1{align-self:center;font:500 clamp(92px,min(35vw,50vh),520px)/.8 var(--serif);letter-spacing:-.025em;color:var(--navy);margin:0 0 0 -.04em;padding:.06em 0 .1em}
+.cover h1 span{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(.18em)}}
+.opening{display:flex;align-items:flex-end;gap:clamp(14px,2vw,28px);padding-bottom:0;animation:rollin 1.5s .5s cubic-bezier(.25,.7,.3,1) both}
+@keyframes rollin{from{transform:translateX(-46vw)}}
+.opening .ly{flex:none;width:clamp(84px,9vw,128px);height:auto;aspect-ratio:80/100;cursor:pointer;margin-bottom:-2px}
+.opening p{font:500 clamp(23px,2.5vw,36px)/1.18 var(--serif);max-width:19em;margin:0 0 clamp(26px,5vh,54px);color:var(--ink);animation:fade .8s 1.9s both}
+.opening p small{display:block;font:400 clamp(15px,1.2vw,17px)/1.5 var(--sans);color:var(--ink2);margin-top:10px}
+@keyframes fade{from{opacity:0}}
+.ground{display:flex;height:clamp(40px,7vh,64px);margin:0 calc(-1*var(--pad));border-top:1.5px solid var(--navy)}
+.ground i{flex:1;border-right:1px solid var(--line2)}
+.ground i.bad{background:repeating-linear-gradient(45deg,var(--gold) 0 1.6px,transparent 1.6px 8px)}
+.cue{position:absolute;right:var(--pad);bottom:clamp(54px,10vh,96px);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px;animation:fade .8s 2.4s both}
+.cue::after{content:"";width:1px;height:34px;background:var(--ink2);animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%,100%{transform:scaleY(1)}}
+
+/* scenes: a pinned graphic and steps of narration */
+.scene{position:relative;display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:0 clamp(28px,5vw,84px);padding:0 var(--pad)}
+.pin{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:16px 0}
+.steps{grid-column:1;grid-row:1;padding:30vh 0 26vh}
+.step{min-height:84vh;transition:opacity .5s;opacity:.22}
+.step.on{opacity:1}
+.step:last-child{min-height:60vh}
+.step .lead{font:500 clamp(30px,3.3vw,50px)/1.08 var(--serif);letter-spacing:-.008em;color:var(--navy);margin:0 0 .5em;max-width:13em;text-wrap:balance}
+.lead code,.quiet code{font-size:.72em;letter-spacing:-.02em}
+.step p{max-width:27em;color:var(--ink)}
+.step .fx{font:15px/1.5 var(--mono);color:var(--navy);margin:2px 0 14px}
+.step .aside{font-size:14.5px;color:var(--ink2);line-height:1.5}
+
+/* narrator strip inside a pin */
+.strip{--ly:52px;position:relative;width:100%;max-width:600px;padding-left:66px;min-height:62px;display:flex;flex-direction:column;justify-content:center;transition:padding .5s}
+.rail{position:relative;display:grid;grid-template-columns:repeat(8,1fr);height:0;opacity:0;overflow:hidden;transition:height .5s,opacity .5s}
+.strip.tracked{padding-left:0}
+.strip.tracked .rail{height:96px;opacity:1;overflow:visible}
+.track{position:absolute;left:6.25%;right:6.25%;top:var(--ly);border-top:1.5px solid var(--line2)}
+.loopback{position:absolute;left:31.25%;width:50%;top:calc(var(--ly) + 9px);height:9px;border:1.5px solid var(--line2);border-top:0;border-radius:0 0 9px 9px}
+.loopback::before{content:"";position:absolute;left:-5.2px;top:-4px;border:4.5px solid transparent;border-bottom:6px solid var(--line2);border-top:0}
+.node{position:relative;height:100%}
+.node i{position:absolute;left:50%;top:var(--ly);width:11px;height:11px;margin:-5px 0 0 -5.5px;background:var(--bg);border:1.5px solid var(--navy);transition:background .3s}
+.node.un i{border-style:dashed}
+.node.on i{background:var(--navy);border-style:solid}
+.node span{position:absolute;left:50%;top:calc(var(--ly) + 25px);transform:translateX(-50%);font-size:12px;line-height:1.2;color:var(--ink2);white-space:nowrap}
+.node.on span{color:var(--navy);font-weight:600}
+.walker{position:absolute;left:0;top:50%;width:52px;height:65px;margin-top:-34px;pointer-events:none;transition:left .75s cubic-bezier(.4,0,.2,1)}
+.strip.tracked .walker{left:calc(var(--i,0)*12.5% + 6.25%);top:calc(var(--ly) - 53px);margin:0 0 0 -20px;width:40px;height:50px}
+.talk{position:relative;align-self:flex-start;border:1px solid var(--line2);border-radius:14px;padding:9px 15px;font-size:15.5px;line-height:1.4;background:var(--bg);margin:0;min-height:2.6em;display:flex;align-items:center}
+.talk::before{content:"";position:absolute;left:-6.5px;top:50%;width:11px;height:11px;margin-top:-5.5px;background:var(--bg);border-left:1px solid var(--line2);border-bottom:1px solid var(--line2);transform:rotate(45deg)}
+.strip.tracked .talk{align-self:stretch}
+.strip.tracked .talk::before{left:calc(var(--i,0)*12.5% + 6.25%);top:-6.5px;margin:0 0 0 -5.5px;border-bottom:0;border-top:1px solid var(--line2);transition:left .75s cubic-bezier(.4,0,.2,1)}
+
+/* the screen: grid, code, answer, venn */
+.screen{position:relative;width:min(100%,calc(100svh - 230px),600px);aspect-ratio:1;flex:none}
+#sC .screen{width:min(100%,calc(100svh - 334px),600px)}
+.screen>*{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s}
+.screen>.show{opacity:1;visibility:visible}
+.screen svg.grid{width:100%;height:100%;display:block;overflow:visible;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.screen svg.grid:focus{outline:none}
+.dock{width:100%;max-width:600px;min-height:58px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;transition:opacity .4s}
+.dock.off{opacity:0;pointer-events:none}
+.dock .sp{flex:1}
+.g-cell{fill:transparent;transition:fill .4s}
+.g-cell.in{fill:var(--cell)}
+.g-lines{fill:none;stroke:var(--line2);stroke-width:1}
+.g-frame{fill:none;stroke:var(--ink2);stroke-width:1.2}
+.g-hatch{opacity:0;transition:opacity .7s}
+.showbad .g-hatch{opacity:1}
+.g-fence{fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:square}
+.g-dot{fill:var(--navy);opacity:0;transition:opacity .3s}
+.g-dot.on{opacity:1}
+.g-edge{stroke:var(--navy);stroke-width:1.7;fill:none}
+.g-edge.faint{stroke:var(--line2);stroke-width:1.3}
+.g-edge.dash{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 3.5}
+.g-ring{fill:none;stroke:var(--gold);stroke-width:3}
+.g-ring.pulse{animation:ring 1.1s ease-out}
+@keyframes ring{from{stroke-width:14;opacity:.2}}
+.g-cexarrow{stroke:var(--gold);stroke-width:3;fill:none}
+.g-ax{font:400 12.5px var(--sans);fill:var(--ink2);text-anchor:middle}
+.g-ax.v{font:italic 500 16px var(--serif)}
+.g-tok{transition:transform .36s cubic-bezier(.4,0,.2,1)}
+.g-sweep{fill:var(--navy);opacity:0;pointer-events:none}
+.g-sweep.go{animation:sweep .9s linear}
+@keyframes sweep{0%{opacity:.13;transform:translateX(0)}99%{opacity:.13;transform:translateX(280px)}100%{opacity:0;transform:translateX(280px)}}
+.g-hit{fill:transparent;pointer-events:none}
+.paint .g-hit{pointer-events:all;cursor:pointer}
+.g-kbd{fill:none;stroke:var(--gold);stroke-width:2.5;opacity:0;pointer-events:none}
+svg:focus-visible .g-kbd{opacity:1}
+.mk-navy{fill:var(--navy)}.mk-faint{fill:var(--line2)}.mk-gold{fill:var(--gold)}.mk-dash{fill:var(--ink2)}
+.hatchline{stroke:var(--gold);stroke-width:1.6}
+
+/* controls */
+.btn{min-height:44px;min-width:44px;padding:8px 16px;border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:22px;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2;white-space:nowrap}
+.btn:hover{border-color:var(--navy)}
+.btn:active{transform:translateY(1px)}
+.nudge{animation:nudge 1.5s ease-in-out infinite}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 2px var(--golddk)}50%{box-shadow:0 0 0 7px transparent}}
+.sw{display:inline-flex;align-items:center;gap:12px;min-height:44px;background:none;border:0;padding:4px 8px 4px 0;cursor:pointer;font-size:15.5px;text-align:left;border-radius:22px}
+.sw .trk{width:46px;height:26px;border-radius:13px;border:1.5px solid var(--navy);position:relative;transition:background .25s;flex:none}
+.sw .trk::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:var(--navy);transition:transform .25s,background .25s}
+.sw[aria-pressed=true] .trk{background:var(--gold);border-color:var(--gold)}
+.sw[aria-pressed=true] .trk::after{transform:translateX(20px);background:var(--bg)}
+.lab{font-size:14px;color:var(--ink2)}
+.regs{display:inline-flex;gap:12px;font:italic 500 17px var(--serif);color:var(--ink2)}
+.regs span{display:inline-flex;align-items:center;gap:3px}
+.regs i{margin-right:4px}
+.regs b{width:10px;height:10px;border:1.3px solid var(--navy);display:block;transition:background .2s}
+.regs b.on{background:var(--navy)}
+.checks{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;color:var(--ink2);list-style:none;margin:0;padding:0;min-height:44px;align-items:center}
+.checks li{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:color .3s}
+.checks li::before{content:"";width:17px;height:17px;border-radius:50%;border:1.4px solid var(--line2);flex:none;display:grid;place-items:center;font-size:13px;line-height:1;transition:background .3s,border-color .3s}
+.checks li.ok{color:var(--navy)}
+.checks li.ok::before{background:var(--navy);border-color:var(--navy);content:"✓";color:var(--bg);font-size:11px}
+.checks li.no{color:var(--golddk)}
+.checks li.no::before{border-color:var(--golddk);content:"×";color:var(--golddk)}
+.verdict{font:600 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:3px;color:#fff}
+.verdict.safe{background:var(--safe)}
+.verdict.unsafe{background:var(--unsafe)}
+.mx{font-family:var(--sans);font-size:.8em;white-space:nowrap}
+.monoline{width:100%;font:12.5px/1.5 var(--mono);color:var(--ink2);min-height:4.5em;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* code screen */
+.code{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto repeat(15,1fr) auto;column-gap:10px;font:clamp(11.5px,1.55vh,14px)/1 var(--mono)}
+.code .fname{grid-column:1/-1;font-size:12px;color:var(--ink2);padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.code button{display:flex;gap:10px;align-items:center;background:none;border:0;padding:0 8px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;border-radius:4px;transition:background .25s,color .25s;white-space:nowrap}
+.code button .n{color:var(--mute);width:2ch;text-align:right;flex:none}
+.code button.dep{box-shadow:inset 3px 0 0 var(--navy);border-radius:0}
+.code button.sel{background:var(--navy);color:var(--bg)}
+.code button.sel .n{color:var(--bg)}
+.code .leanout{grid-column:1/-1;grid-row:17;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);min-height:5.6em;font-size:clamp(11px,1.5vh,13.5px);line-height:1.45;color:var(--navy);white-space:pre-wrap;overflow-wrap:anywhere}
+.code .leanout::before{content:"in Lean";display:block;font:400 11px/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+/* answer screen */
+.answer{display:flex;flex-direction:column;justify-content:center;border:1.5px dashed var(--line2);border-radius:6px;padding:clamp(16px,4vh,40px)}
+.answer .who{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
+.answer blockquote{margin:0;font:500 clamp(21px,3.1vh,30px)/1.25 var(--serif);color:var(--ink);min-height:6.4em}
+.answer pre{font-size:clamp(13px,1.9vh,16px);color:var(--navy);border-color:var(--navy);margin-top:18px;transition:opacity .5s}
+.answer .meta{font-size:13px;color:var(--ink2);margin:14px 0 0}
+/* venn */
+.venn text{font:italic 500 17px var(--serif);fill:var(--ink)}
+.venn .S{fill:none;stroke:var(--ink2);stroke-width:1.2}
+.venn .reach{fill:none;stroke:var(--navy);stroke-width:1.6}
+.venn .inv{fill:var(--cell);stroke:var(--navy);stroke-width:2.6}
+.venn .pre{fill:none;stroke:var(--golddk);stroke-width:1.6;stroke-dasharray:7 4 2 4}
+.venn .bad{stroke:var(--gold);stroke-width:1.4}
+.venn .on-bad{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.venn .leader{stroke:var(--golddk);stroke-width:1.2}
+.venn circle{fill:var(--navy)}
+
+/* quiet full-bleed lines */
+.quiet{min-height:92vh;display:flex;align-items:center;padding:14vh var(--pad)}
+.quiet p{font:500 clamp(34px,5.6vw,84px)/1.04 var(--serif);letter-spacing:-.015em;max-width:15em;margin:0;text-wrap:balance}
+.quiet p em{color:var(--gold);font-style:italic}
+.figure{min-height:100vh}
+.figure p{font-size:clamp(24px,3vw,44px);line-height:1.14;max-width:21em;letter-spacing:0}
+.figure p.huge{font-size:clamp(120px,30vw,460px);line-height:.8;letter-spacing:-.03em;color:var(--gold);margin:0 0 .12em -.03em;white-space:nowrap}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* scale scene */
+.scene.over{display:block;padding:0}
+.over .pin{height:100svh;padding:0;display:block}
+.over canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.over .steps{position:relative;margin-top:-100svh;padding:0;pointer-events:none}
+.over .step{min-height:100svh;display:flex;align-items:flex-end;padding:0 var(--pad) 13vh;opacity:0}
+.over .step.on{opacity:1}
+.over .step:last-child{min-height:100svh}
+.over .step .lead{max-width:15em;margin:0;color:var(--ink);text-shadow:0 0 22px var(--bg),0 0 8px var(--bg)}
+.count{position:absolute;left:var(--pad);right:var(--pad);top:clamp(22px,7vh,70px);pointer-events:none}
+.count .who{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);min-height:1.5em}
+.count .pow{font:500 clamp(28px,3.4vw,46px)/1.1 var(--serif);color:var(--ink2);margin:2px 0 8px}
+.count .pow sup{font-size:.6em}
+.count .num{font-family:var(--mono);line-height:1.2;color:var(--ink);overflow-wrap:anywhere;word-spacing:-.25em}
+
+/* trust */
+.trust{padding:16vh var(--pad) 18vh}
+.trust h2{font:500 clamp(38px,6vw,92px)/1 var(--serif);letter-spacing:-.015em;color:var(--navy);margin:0 0 9vh;max-width:11em;text-wrap:balance}
+.ledger{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8vh clamp(32px,7vw,120px)}
+.ledger h3{font:400 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 18px}
+.ledger dl{margin:0}
+.ledger dt{font:500 clamp(27px,3vw,44px)/1.1 var(--serif);color:var(--navy);padding-top:14px;border-top:2px solid var(--navy)}
+.ledger .un dt{border-top:1.5px dashed var(--line2);color:var(--ink)}
+.ledger dd{margin:6px 0 22px;font-size:15.5px;color:var(--ink2);max-width:30em}
+.vows{margin:12vh 0 0;display:grid;gap:0}
+.vows div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px clamp(32px,7vw,120px);padding:22px 0;border-top:1px solid var(--line2);align-items:baseline}
+.vows b{font:400 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.vows span{font:500 clamp(22px,2.3vw,32px)/1.2 var(--serif);max-width:26em}
+
+/* results */
+#sF{grid-template-columns:minmax(0,32fr) minmax(0,68fr)}
+.chartbox{position:relative;width:100%;height:min(66vh,620px)}
+.chartbox>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.chartbox>svg.show{opacity:1;visibility:visible}
+.chartbox text{font:12px var(--sans);fill:var(--ink2)}
+.chartbox .ttl{font:italic 500 17px var(--serif);fill:var(--ink)}
+.chartbox .gl{stroke:var(--line);stroke-width:1}
+.chartbox .cl{fill:none;stroke:var(--mute);stroke-width:1.25;stroke-linejoin:round;transition:stroke .2s,stroke-width .2s,stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+.chartbox .cl.hot{stroke:var(--ink);stroke-width:2.2}
+.chartbox .ll{fill:none;stroke:var(--navy);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.chartbox .ref{stroke:var(--navy);stroke-width:1;stroke-dasharray:2 4}
+.chartbox .lbl{fill:var(--navy);font-weight:600}
+.chartbox .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.chartbox .name{font:11.5px var(--mono);fill:var(--ink)}
+.chartbox .od{fill:var(--navy)}
+.chartbox .cd{fill:var(--mute)}
+.chartbox .link{stroke:var(--line2);stroke-width:1.5}
+.chartbox .row{transition:opacity .5s}
+.chartbox .dim .row:not(.keep),.chartbox .dim.dim .row:not(.keep){opacity:.22}
+.chartbox .halo2{fill:none;stroke:var(--gold);stroke-width:2.5}
+.chartbox .bar{fill:var(--mute)}
+.rider{position:absolute;width:44px;height:55px;margin:-56px 0 0 -22px;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.rider svg{width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:var(--bg);font-size:12.5px;line-height:1.4;padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .15s;z-index:3;transform:translate(-50%,-135%)}
+.capt{width:100%;font-size:12.5px;line-height:1.5;color:var(--ink2);margin:0;max-width:60em;min-height:3em}
+
+/* end */
+.end{min-height:86vh;display:grid;grid-template-rows:1fr auto;padding:12vh var(--pad) 28px}
+.end .last{display:flex;align-items:flex-end;gap:clamp(16px,2.4vw,34px);align-self:center}
+.end .ly{flex:none;width:clamp(92px,10vw,150px);height:auto;aspect-ratio:80/100}
+.end p.big{font:500 clamp(32px,5vw,76px)/1.04 var(--serif);margin:0 0 .3em;max-width:13em;text-wrap:balance}
+.end footer{font-size:14.5px;color:var(--ink2);border-top:1px solid var(--line2);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:899px){
+  .scene,#sF{display:block}
+  .pin{position:sticky;top:0;z-index:5;height:auto;background:var(--bg);margin:0 calc(-1*var(--pad));padding:8px var(--pad) 6px;gap:6px;border-bottom:1px solid var(--line)}
+  .steps{padding:0 0 12svh}
+  .step{min-height:74svh;padding-top:26px}
+  .step:last-child{min-height:64svh}
+  .step .lead{font-size:clamp(28px,7.6vw,36px)}
+  .strip{--ly:38px;padding-left:50px;min-height:52px}
+  .walker{width:40px;height:50px;margin-top:-26px}
+  .strip.tracked .rail{height:76px}
+  .strip.tracked .walker{width:30px;height:37.5px;margin-left:-15px;top:calc(var(--ly) - 40px)}
+  .node span{display:none;font-size:11.5px;top:calc(var(--ly) + 21px)}
+  .node.on span{display:block}
+  .node:first-child span{left:0;transform:none}
+  .node:last-child span{left:auto;right:0;transform:none}
+  .talk{font-size:14.5px;padding:7px 12px;min-height:3.7em}
+  .strip.tracked .talk{margin-top:4px}
+  .screen{width:min(100%,calc(100svh - 330px),350px)}
+  #sC .screen{width:min(100%,calc(100svh - 450px),340px)}
+  .dock{min-height:50px;gap:8px}
+  #dockA .lab{display:none}
+  #dockC{position:relative}
+  #dockC .verdict{position:absolute;right:0;top:35px;padding:7px 10px;font-size:11.5px}
+  #dockC .btn{position:absolute;right:0;bottom:2px;background:var(--bg)}
+  #bReplay span{display:none}
+  .checks{min-height:30px;gap:4px 14px;font-size:13px}
+  .monoline{font-size:11px}
+  .btn{padding:8px 13px}
+  .answer blockquote{font-size:19px;min-height:5.2em}
+  .answer .who{margin-bottom:8px}
+  .answer pre{margin-top:10px}
+  .answer .meta{margin-top:8px}
+  .code{font-size:11.5px;column-gap:4px}
+  .code .leanout{font-size:11px;min-height:5.2em;margin-top:4px;padding-top:4px}
+  .code button{padding:0 4px;gap:7px}
+  .over .pin{margin:0;padding:0;border:0;z-index:0}
+  .over .step{padding-bottom:9vh}
+  .ledger{grid-template-columns:minmax(0,1fr);gap:6vh}
+  .vows div{grid-template-columns:minmax(0,1fr)}
+  .chartbox{height:min(47svh,420px)}
+  .capt{font-size:11.5px}
+  .cue{display:none}
+  .opening p{margin-bottom:22px}
+  .end .last{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .nudge{box-shadow:0 0 0 2px var(--gold)}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatchline" x1="0" y1="0" x2="0" y2="7"/></pattern>
+    <marker id="mk-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="mk-navy" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="mk-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="mk-faint" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="mk-dash" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="mk-dash" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="mk-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path class="mk-gold" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+</svg>
+
+<header class="cover">
+  <h1 aria-label="Leanify"><span>Leanify</span></h1>
+  <div>
+    <div class="opening">
+      <svg class="ly" id="cover-leany" viewBox="0 0 80 100" data-leany data-mood="happy" role="img" aria-label="Leany, a small one-wheeled robot"></svg>
+      <p>I'm Leany. I've been told never to end up in a bad state.<small>Scroll, and I'll show you how Leanify makes sure I don't.</small></p>
+    </div>
+    <div class="ground" id="ground" aria-hidden="true"></div>
+  </div>
+  <a class="cue" href="#sA">Scroll</a>
+</header>
+
+<main>
+<!-- I. the circuit -->
+<section class="scene" id="sA">
+  <div class="pin">
+    <div class="strip" id="stripA">
+      <svg class="ly walker" viewBox="0 0 80 100" data-leany data-mood="neutral" aria-hidden="true"></svg>
+      <p class="talk" aria-live="polite"><span id="sayA">That's me, at (0, 0).</span></p>
+    </div>
+    <div class="screen"><div class="show" id="gridA"></div></div>
+    <div class="dock off" id="dockA">
+      <span class="lab">Tick with</span>
+      <button class="btn" id="t0" aria-label="Tick with u = 0"><i>u</i> = 0</button>
+      <button class="btn" id="t1" aria-label="Tick with u = 1"><i>u</i> = 1</button>
+      <button class="btn" id="rst" aria-label="Back to (0, 0)" title="Back to (0, 0)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg></button>
+      <span class="sp"></span>
+      <span class="regs" id="regs" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="a1">
+      <p class="lead">I run on a small circuit.</p>
+      <p>It keeps two numbers, <i>x</i> and <i>y</i>, each from 0 to 7. Every square is one state I can be in. I start at (0, 0).</p>
+    </div>
+    <div class="step" data-step="a2">
+      <p class="lead">Each clock tick, I read one bit and move.</p>
+      <p>The bit is called <i>u</i>. With <i>u</i> = 1, <i>y</i> goes up. With <i>u</i> = 0, <i>x</i> goes up, but only while it is below <i>y</i>.</p>
+      <p>Tick my clock.</p>
+    </div>
+    <div class="step" data-step="a3">
+      <p class="lead">This is everywhere I can ever go.</p>
+      <p>36 squares out of 64. I never get below the diagonal: <i>x</i> stays at or under <i>y</i>.</p>
+    </div>
+    <div class="step" data-step="a4">
+      <p class="lead">The hatched squares are bad states.</p>
+      <p><i>x</i> above <i>y</i>, with <i>y</i> at 0. I've been told never to land on one. Try to get me there.</p>
+    </div>
+    <div class="step" data-step="a5">
+      <p class="lead">Now flip my bug switch.</p>
+      <p>It changes one symbol in my circuit: <i>x</i> &lt; <i>y</i> becomes <i>x</i> ≤ <i>y</i>.</p>
+      <p><button class="sw js-bug" aria-pressed="false"><span class="trk"></span><span>bug</span></button></p>
+      <p class="fx">14 <span class="js-op">ult</span> 1 6 7</p>
+      <p class="aside">That is line 14 of the file that describes me. Once the switch is on, tick with <i>u</i> = 0.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quiet dark">
+  <p class="reveal">One run into a bad square shows I'm unsafe. Showing I'm safe means answering for <em>every</em> run I could ever take.</p>
+</section>
+
+<!-- II. scale -->
+<section class="scene over dark" id="sB">
+  <div class="pin">
+    <canvas id="sea" aria-hidden="true"></canvas>
+    <div class="count" aria-live="off">
+      <div class="who" id="cwho">ctr_w3</div>
+      <div class="pow" id="cpow">2<sup>6</sup> states</div>
+      <div class="num" id="cnum">64</div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="b1"><p class="lead">Lean could just try my 64 squares, one by one.</p></div>
+    <div class="step" data-step="b2"><p class="lead">My sibling <code>ctr_w8</code> keeps 16 bits. That makes 65,536 squares.</p></div>
+    <div class="step" data-step="b3"><p class="lead"><code>ctr_w64</code> keeps 128 bits.</p></div>
+    <div class="step" data-step="b4"><p class="lead"><code>rast_p17</code> is a real design from the 2025 hardware model checking competition. It keeps 442 bits.</p></div>
+    <div class="step" data-step="b5"><p class="lead">Nobody walks these. A proof has to cover every square without visiting it.</p></div>
+  </div>
+</section>
+
+<!-- III. the proof -->
+<section class="scene" id="sC">
+  <div class="pin">
+    <div class="strip tracked" id="stripC">
+      <div class="rail" aria-hidden="true">
+        <span class="track"></span><span class="loopback"></span>
+        <span class="node"><i></i><span>Circuit</span></span>
+        <span class="node"><i></i><span>Translate</span></span>
+        <span class="node un"><i></i><span>Propose</span></span>
+        <span class="node"><i></i><span>Check</span></span>
+        <span class="node"><i></i><span>Counterexample</span></span>
+        <span class="node un"><i></i><span>Search</span></span>
+        <span class="node"><i></i><span>Learn</span></span>
+        <span class="node"><i></i><span>Answer</span></span>
+      </div>
+      <svg class="ly walker" viewBox="0 0 80 100" data-leany data-mood="neutral" aria-hidden="true"></svg>
+      <p class="talk" aria-live="polite"><span id="sayC">No fence yet.</span></p>
+    </div>
+    <div class="screen" id="screenC">
+      <div class="show" id="gridC" data-v="grid"></div>
+      <div class="code" id="code" data-v="code"></div>
+      <div class="answer" data-v="answer">
+        <div class="who">Language model · not trusted</div>
+        <blockquote id="quote"></blockquote>
+        <pre id="invdef">def Inv (s : St) : Prop :=
+  s.x ≤ s.y</pre>
+        <p class="meta">Its first answer for <code>ctr_w8</code>, after 11.2 s.</p>
+      </div>
+      <svg class="venn" data-v="venn" viewBox="0 0 356 356" role="img" aria-label="All states S. The reachable states sit inside the invariant, and the invariant stays clear of every state that can reach a bad one.">
+        <rect class="S" x="6" y="6" width="344" height="344" rx="4"/>
+        <text x="320" y="32">S</text>
+        <ellipse class="inv" cx="130" cy="135" rx="105" ry="85"/>
+        <ellipse class="reach" cx="112" cy="125" rx="62" ry="46"/>
+        <circle cx="80" cy="112" r="4.4"/><circle cx="104" cy="100" r="4.4"/><circle cx="132" cy="108" r="4.4"/><circle cx="150" cy="128" r="4.4"/><circle cx="134" cy="148" r="4.4"/>
+        <text x="74" y="142">Reach</text>
+        <text x="190" y="92">Inv</text>
+        <ellipse class="pre" cx="262" cy="268" rx="72" ry="62"/>
+        <ellipse class="bad" cx="272" cy="280" rx="40" ry="32" fill="url(#hatch)"/>
+        <text class="on-bad" x="272" y="286" text-anchor="middle">Bad</text>
+        <text x="180" y="304" text-anchor="end">can reach Bad</text>
+        <line class="leader" x1="184" y1="299" x2="195" y2="292"/>
+      </svg>
+    </div>
+    <div class="dock" id="dockC">
+      <ul class="checks" id="checks" aria-live="polite">
+        <li>starts inside</li><li>no step leads out</li><li>nothing bad inside</li>
+      </ul>
+      <span class="sp"></span>
+      <span class="verdict" id="verdict" hidden></span>
+      <button class="btn" id="bReset" hidden>Reset</button>
+      <button class="btn" id="bReplay" aria-label="Replay the rounds" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.900"/><path d="M4 4v5h5"/></svg><span>Replay</span></button>
+      <p class="monoline" id="mono"></p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="c1">
+      <p class="lead">So don't walk. Draw a fence.</p>
+      <p>Take any set of squares and call it <i>Inv</i>. Three checks decide whether it proves me safe. Each looks at one square or one step, never at a whole run.</p>
+    </div>
+    <div class="step" data-step="c2">
+      <p class="lead">First: my start square is inside.</p>
+      <p class="fx">Init ⊆ Inv</p>
+      <p>This fence leaves out (0, 0), so it fails.</p>
+    </div>
+    <div class="step" data-step="c3">
+      <p class="lead">Second: no tick takes me out.</p>
+      <p class="fx">s ∈ Inv ⇒ δ(s, u) ∈ Inv</p>
+      <p>Here one does, from (0, 1) to (1, 1).</p>
+    </div>
+    <div class="step" data-step="c4">
+      <p class="lead">Third: nothing bad is inside.</p>
+      <p class="fx">Inv ∩ Bad = ∅</p>
+      <p>So fence in every square that isn't bad. Now the second check fails: from (2, 1), a tick lands on a bad square.</p>
+      <p>I can never be at (2, 1). The checks don't know that. They cover every square, dot or no dot.</p>
+    </div>
+    <div class="step" data-step="c5">
+      <p class="lead">This fence passes all three.</p>
+      <p>I start inside. No tick takes me out. Nothing bad is inside. So I never reach a bad state.</p>
+      <p>A set like this is called an inductive invariant.</p>
+    </div>
+    <div class="step" data-step="c6">
+      <p class="lead">Your turn.</p>
+      <p>Tap squares to move the fence, and watch the three checks.</p>
+    </div>
+    <div class="step" data-step="c7">
+      <p class="lead">The same picture, for a circuit too big to draw.</p>
+      <p>Every invariant holds all the states I can reach, and none that can reach a bad one. For me that leaves exactly one fence. A larger circuit leaves many, and one of them has to be found.</p>
+    </div>
+    <div class="step" data-step="d1">
+      <p class="lead">Finding the fence is Leanify's job. First, my circuit is translated to Lean.</p>
+      <p>This file is me, in BTOR2, the format of the hardware model checking competition. Tap a line to see it in Lean.</p>
+    </div>
+    <div class="step" data-step="d2">
+      <p class="lead">An LLM guesses an invariant.</p>
+      <p>Leanify hands a language model the Lean circuit and the three checks, and asks for one definition. This is its real answer for my 8-bit sibling.</p>
+      <p>It only guesses, and nothing it writes is trusted. An answer with <code>sorry</code>, <code>axiom</code> or a <code>#</code> command is refused before Lean runs.</p>
+    </div>
+    <div class="step" data-step="d3">
+      <p class="lead">Lean checks the three conditions.</p>
+      <p>Each becomes a formula over bits. A SAT solver looks for a square or a step that breaks it. It finds none, and Lean checks the solver's certificate.</p>
+      <pre>'verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ verified._native.bv_decide.ax_1_15,
+ verified._native.bv_decide.ax_1_8]</pre>
+      <p class="aside" style="margin-top:10px">Lean's output for <code>ctr_w8</code>: its three standard axioms and the checked certificates. Lean needed 0.6 s.</p>
+    </div>
+    <div class="step" data-step="d4">
+      <p class="lead">That check failed, so here's a counterexample.</p>
+      <p>Suppose the guess was useless, and Leanify starts from the laziest fence: every square. Lean names one bad square inside it, (7, 0).</p>
+      <p>That is one state, not a run. Lean can't see my dots, so it can't tell a bug from a bad fence.</p>
+    </div>
+    <div class="step" data-step="d5">
+      <p class="lead">The search decides if I can really get there.</p>
+      <p>It works backwards from (7, 0) and returns one of two certificates: a run that ends there, or a set I can never leave that excludes it. Lean checks the certificate, so the search needs no trust.</p>
+      <p><button class="sw js-bug" aria-pressed="false"><span class="trk"></span><span>bug: see the other certificate</span></button></p>
+    </div>
+    <div class="step" data-step="d6">
+      <p class="lead">Learned. Try again.</p>
+      <p>Leanify keeps every set it has learned and cuts the next fence down to fit. Round after round, Lean names a square and the search rules it out.</p>
+      <p class="fx">Inv′ = (Inv ∪ P) ∩ R₁ ∩ … ∩ Rₘ</p>
+    </div>
+    <div class="step" data-step="d7">
+      <p class="lead">Proved: I'm safe.</p>
+      <p>Six rounds, 10.1 seconds, and what is left of the fence is exactly <i>x</i> ≤ <i>y</i>: the model's guess.</p>
+      <p>A good guess ends the loop sooner. It never changes the answer. On <code>ctr_w8</code> this loop, with no model, found no answer in 300 s. With the model's guess, the proof took 11.8 s.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IV. trust -->
+<section class="trust">
+  <h2 class="reveal">Three things are trusted. Everything else is checked.</h2>
+  <div class="ledger">
+    <div class="reveal">
+      <h3>Trusted</h3>
+      <dl>
+        <dt>Lean's kernel</dt><dd>It checks every proof. Both answers, safe and unsafe, end as Lean theorems.</dd>
+        <dt>Lean's compiler</dt><dd>It runs the checker for SAT certificates.</dd>
+        <dt>The translator</dt><dd>From BTOR2 to Lean. A separate Lean development proves a translation correct under stated conditions, and <code>leanify crosscheck</code> lets another model checker confirm a result without the translator.</dd>
+      </dl>
+    </div>
+    <div class="reveal un">
+      <h3>Not trusted</h3>
+      <dl>
+        <dt>The language model</dt><dd>Lean proves the three conditions for its invariant, or rejects it.</dd>
+        <dt>The SAT solver</dt><dd>Lean checks its certificates.</dd>
+        <dt>z3 and the search</dt><dd>Lean checks the run or the set they return.</dd>
+        <dt>The tactics</dt><dd>The kernel checks the proofs they build.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="vows">
+    <div class="reveal"><b>Sound</b><span>If Lean accepts an invariant, I'm safe. If it accepts an error trace, I'm not.</span></div>
+    <div class="reveal"><b>Complete</b><span>If I'm safe, an invariant exists: the states I can reach. It may be very long to write down.</span></div>
+    <div class="reveal"><b>Terminates</b><span>Every round settles one more state, so the loop ends within <span class="mx">|<i>S</i>|&nbsp;+&nbsp;1</span> rounds. In practice, a time limit can stop it first.</span></div>
+  </div>
+</section>
+
+<!-- V. results -->
+<section class="scene" id="sF">
+  <div class="pin">
+    <div class="chartbox" id="charts">
+      <svg id="cactus" role="img" aria-label="Cactus plot. Fifteen competition solvers and Leanify: number of the 65 designs proved against time. Within 300 seconds Leanify proves 15; the best competition solvers prove 26."></svg>
+      <svg id="duel" role="img" aria-label="The 15 designs Leanify proved: its time next to the fastest competition solver's time."></svg>
+      <svg id="plateau" role="img" aria-label="Counters of width 8 to 64 bits: the state count grows from 2 to the 16 to 2 to the 128, while the proof time stays near 11 seconds."></svg>
+      <div class="rider" id="rider"><svg class="ly" viewBox="0 0 80 100" data-leany data-mood="happy" aria-hidden="true"></svg></div>
+      <div class="tip" id="tip"></div>
+    </div>
+    <p class="capt" id="capt">Competition times are from the competition's hardware, with a 1 h limit. Leanify's times include the language model, with a 300 s limit.</p>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="f1">
+      <p class="lead">65 designs from the 2025 hardware model checking competition.</p>
+      <p>Each grey line is one competition solver. The more designs it proves, the further right it goes. The longer it takes, the higher.</p>
+    </div>
+    <div class="step" data-step="f2">
+      <p class="lead">And this is Leanify.</p>
+      <p>Within 300 seconds, with the model's thinking time included, it proves 15. That is the middle of the field.</p>
+      <p class="aside">Of the other 50, 21 were too large for one prompt. On 29 the model mostly gave no invariant in time.</p>
+    </div>
+    <div class="step" data-step="f3">
+      <p class="lead">Most of them are quick work for the specialists.</p>
+      <p>Each row is a design Leanify proved, next to the fastest competition solver. On 12 of the 15 the competition is faster, often by a lot.</p>
+    </div>
+    <div class="step" data-step="f4">
+      <p class="lead">Three went the other way.</p>
+      <p><code>rast_p14</code>: 3.7× faster. <code>diffeq</code>: 1.5× faster. And <code>rast_p17</code>, with 442 register bits: proved in 129 s, when no competition solver proved it.</p>
+      <p class="aside">30 of the 65 are hard: no word-level competition solver proved them, and for 25 no solver did. Leanify proves two of the 30. Within 300 s, no competition solver proves more than one. Given the full hour, two of them reach three.</p>
+    </div>
+    <div class="step" data-step="f5">
+      <p class="lead">My wider siblings all need the same fence.</p>
+      <p>From 8 to 64 bits, the state count goes from 2<sup>16</sup> to 2<sup>128</sup>. The proof still takes about 11 seconds, because <i>x</i> ≤ <i>y</i> works at every width.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quiet dark figure">
+  <div class="reveal">
+    <p class="huge">129&nbsp;s</p>
+    <p><code>rast_p17</code> keeps 442 bits. The model wrote a 30-line invariant, and Lean checked it in 2.9&nbsp;s. No competition solver proved this design.</p>
+  </div>
+</section>
+
+<section class="end dark">
+  <div class="last">
+    <svg class="ly" viewBox="0 0 80 100" data-leany data-mood="proud" role="img" aria-label="Leany"></svg>
+    <div class="reveal">
+      <p class="big">That is how Leanify keeps me out of a bad state.</p>
+    </div>
+  </div>
+  <footer><span>Leanify</span><span>Suguman Bansal · Bhumika Mittal</span></footer>
+</section>
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mq=matchMedia('(max-width:899px)');
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- Leany: a one-wheeled robot with a turnstile antenna, drawn here ---------- */
+const LEANY=`<g class="lean"><g class="bob">
+<path class="k2" d="M33 19V5.5M33 10.5h8.5"/><circle class="halo" cx="45.5" cy="10.5" r="6"/><circle class="glow" cx="45.5" cy="10.5" r="3.3"/>
+<rect class="kf" x="9" y="18" width="62" height="42" rx="19"/>
+<rect class="scr" x="15.5" y="24.5" width="49" height="29" rx="12.5"/>
+<g class="look"><g class="eyes">
+ <g class="e-n"><ellipse class="kf" cx="30.5" cy="38" rx="4.3" ry="5.8"/><ellipse class="kf" cx="49.5" cy="38" rx="4.3" ry="5.8"/><circle class="scr" cx="32" cy="35.5" r="1.4"/><circle class="scr" cx="51" cy="35.5" r="1.4"/></g>
+ <path class="e-h k3" d="M25.5 40.5q5-7.5 10 0M44.5 40.5q5-7.5 10 0"/>
+ <g class="e-w"><circle class="kf" cx="30.5" cy="40" r="3.7"/><circle class="kf" cx="49.5" cy="40" r="3.7"/><path class="k2" d="M24.5 32.5l8.500-3.200M55.500 32.500l-8.500-3.200"/></g>
+ <g class="e-t"><ellipse class="kf" cx="31.5" cy="36" rx="4" ry="5.2"/><circle class="scr" cx="33" cy="33.5" r="1.3"/><path class="k3" d="M45.5 37h8.500"/><path class="k2" d="M26.500 28.500q5-3.200 10-.5"/></g>
+ <path class="e-p k3" d="M25.5 36.5q5 6 10 0M44.5 36.5q5 6 10 0"/>
+</g></g>
+<circle class="cheek" cx="22" cy="46" r="2.6"/><circle class="cheek" cx="58" cy="46" r="2.6"/>
+<path class="m-n k2" d="M36.5 47.5q3.500 2.600 7 0"/>
+<path class="m-h kf" d="M34.8 46h10.400q-5.200 6.800-10.400 0z"/>
+<path class="m-w k2" d="M35.5 49q2.250-2.400 4.500 0t4.500 0"/>
+<path class="m-t k2" d="M39.5 48.5h4.500"/>
+<path class="m-p k2" d="M35 46.5q5 4.600 10 0"/>
+<rect class="kf" x="36" y="59" width="8" height="5"/>
+<g class="arm-l"><path class="k3" d="M27 68q-9 3-10.500 12"/><circle class="kf" cx="16.5" cy="81" r="3.1"/></g>
+<g class="arm-r"><path class="k3" d="M53 68q9 3 10.500 12"/><circle class="kf" cx="63.5" cy="81" r="3.1"/></g>
+<path class="bd" d="M27 63h26q4.500 0 4 4.500l-2.600 12q-.9 4-5 4h-18.800q-4.100 0-5-4l-2.600-12q-.5-4.500 4-4.500z"/>
+<path class="trace" d="M29.5 68.5h4.500l2.200 2.200"/>
+<path class="chk" d="M35.8 74.2l3 3.100 6-7.300"/>
+<path class="k3" d="M40 84v3.500"/>
+<g class="wheel"><circle class="wh" cx="40" cy="91" r="6.6"/><path class="k2" d="M40 86.800v8.400M35.800 91h8.400"/></g>
+</g></g>`;
+$$('[data-leany]').forEach(s=>s.innerHTML=LEANY);
+let spin=0;
+function roll(bot,dir){spin+=dir*220;bot.style.setProperty('--spin',spin+'deg');bot.style.setProperty('--lean',dir*10+'deg');
+  clearTimeout(bot._t);bot._t=setTimeout(()=>bot.style.setProperty('--lean','0deg'),620);}
+
+/* ---------- the circuit ctr_w3, and ctr_w3_bug ---------- */
+const X=i=>i&7,Y=i=>i>>3,I=(x,y)=>x+8*y,P=i=>`(${X(i)},\u00a0${Y(i)})`;
+const isBad=i=>X(i)>Y(i)&&Y(i)===0;
+function nxt(i,u,bug){const x=X(i),y=Y(i),le=x<=y,g=bug?x<=y:x<y;
+  return I(le?(u?x:(g?(x+1)&7:x)):x,le?(u?(y<7?y+1:y):y):(y===0?y:y-1));}
+function explore(bug){const dist=new Map([[0,0]]),q=[0];
+  for(let h=0;h<q.length;h++)for(const u of[0,1]){const j=nxt(q[h],u,bug);if(!dist.has(j)){dist.set(j,dist.get(q[h])+1);q.push(j);}}
+  const edges=[];for(const i of q)for(const u of[0,1]){const j=nxt(i,u,bug);
+    if(j!==i&&Math.abs(X(i)-X(j))+Math.abs(Y(i)-Y(j))===1&&!edges.some(e=>e[0]===i&&e[1]===j))edges.push([i,j,'faint']);}
+  return {dist,set:new Set(q),edges};}
+const REACH=[explore(false),explore(true)];
+function check(F,bug){const r={o1:null,o2:null,o3:null};
+  if(!F.has(0))r.o1={s:0};
+  out:for(let x=0;x<8;x++)for(let y=0;y<8;y++){const i=I(x,y);if(!F.has(i))continue;
+    for(const u of[0,1]){const t=nxt(i,u,bug);if(!F.has(t)){r.o2={s:i,u,t};break out;}}}
+  for(let x=7;x>0;x--)if(F.has(I(x,0))){r.o3={s:I(x,0)};break;}
+  return r;}
+const ALL=[...Array(64).keys()];
+const PRE={none:()=>false,yne0:i=>Y(i)!==0,x0:i=>X(i)===0,notbad:i=>!isBad(i),all:()=>true,xley:i=>X(i)<=Y(i)};
+const preset=k=>new Set(ALL.filter(PRE[k]));
+
+/* Real run: `leanify decide` on ctr_w3 from the candidate "every state" (mp3-poster/runs/decide-2026-12-02).
+   s: the counterexample Lean returned. cut: the states the learned inductive set newly excludes. */
+const col=(x,n)=>Array.from({length:n},(_,y)=>I(x,y));
+const REAL=[{s:I(7,0),cut:col(7,7)},{s:I(3,0),cut:col(3,3)},{s:I(5,0),cut:[I(1,0),...col(5,5)]},
+  {s:I(6,0),cut:[...col(4,4),...col(6,6)]},{s:I(2,0),cut:col(2,2)}];
+const roundLine=k=>`ctr_w3 round ${k}: The state (x = ${X(REAL[k-1].s)}, y = 0) is not reachable`;
+/* Real error trace of ctr_w3_bug: the inputs in its unsafe.lean. */
+const US=[1,1,1,1,0,0,0,0,1,0,1,0,0,1,0,1,0,1,0];
+
+/* ---------- state ---------- */
+const S={bug:false,step:null,cur:0,visited:new Set([0]),trail:[],flood:false,bad:false,badTicks:0,
+  user:preset('xley'),V:null};
+let seq=0;
+const wait=(ms,my)=>new Promise(r=>setTimeout(()=>r(my===seq),RM?0:ms));
+
+/* ---------- narrator ---------- */
+const N={A:{strip:$('#stripA'),say:$('#sayA')},C:{strip:$('#stripC'),say:$('#sayC')}};
+for(const k in N)N[k].bot=$('.walker',N[k].strip);
+let nudged=null;
+function say(k,text,mood,target){const n=N[k];n.say.textContent=text;n.bot.setAttribute('data-mood',mood||'neutral');
+  $$('.g-tok .ly',n.strip.parentNode).forEach(b=>b.setAttribute('data-mood',mood||'neutral'));
+  if(nudged)nudged.classList.remove('nudge');nudged=target||null;if(nudged)nudged.classList.add('nudge');
+  n.bot.classList.toggle('point',!!target);}
+function unNudge(b){if(nudged===b){b.classList.remove('nudge');nudged=null;}}
+function setWalk(i){const s=N.C.strip,old=+s.style.getPropertyValue('--i')||0;
+  $$('.node',s).forEach((n,k)=>n.classList.toggle('on',k===i));if(old===i)return;
+  s.style.setProperty('--i',i);roll(N.C.bot,Math.sign(i-old));}
+
+/* ---------- the state grid ---------- */
+const C=40,OX=30,OY=6;
+const cx=i=>OX+C*X(i)+C/2,cy=i=>OY+C*(7-Y(i))+C/2;
+function makeGrid(host,label){
+  const svg=el('svg',{class:'grid',viewBox:'0 0 356 356',role:'img','aria-label':label},host),g={svg,cells:[],dots:[]};
+  const cells=el('g',{},svg);
+  for(const i of ALL)g.cells[i]=el('rect',{class:'g-cell',x:cx(i)-C/2,y:cy(i)-C/2,width:C,height:C},cells);
+  const hatch=el('g',{class:'g-hatch'},svg);
+  for(let x=1;x<8;x++)el('rect',{x:OX+C*x,y:OY+C*7,width:C,height:C,fill:'url(#hatch)'},hatch);
+  let d='';for(let k=1;k<8;k++)d+=`M${OX+C*k} ${OY}v${C*8}M${OX} ${OY+C*k}h${C*8}`;
+  el('path',{class:'g-lines',d},svg);
+  el('rect',{class:'g-frame',x:OX,y:OY,width:C*8,height:C*8},svg);
+  g.fence=el('path',{class:'g-fence'},svg);
+  g.edges=el('g',{},svg);
+  const dots=el('g',{},svg);
+  for(const i of ALL)g.dots[i]=el('circle',{class:'g-dot',cx:cx(i),cy:cy(i),r:4.6},dots);
+  g.ring=el('circle',{class:'g-ring',r:15,visibility:'hidden'},svg);
+  g.arrow=el('line',{class:'g-cexarrow','marker-end':'url(#mk-gold)',visibility:'hidden'},svg);
+  g.tok=el('g',{class:'g-tok'},svg);
+  g.bot=el('g',{class:'ly','data-mood':'neutral',transform:'translate(5,1.5) scale(.375)'},g.tok);g.bot.innerHTML=LEANY;
+  g.sweep=el('rect',{class:'g-sweep',x:OX,y:OY,width:C,height:C*8},svg);
+  g.hits=el('g',{},svg);
+  for(const i of ALL)el('rect',{class:'g-hit','data-i':i,x:cx(i)-C/2,y:cy(i)-C/2,width:C,height:C},g.hits);
+  g.kbd=el('rect',{class:'g-kbd',width:C-4,height:C-4,rx:3},svg);
+  for(let k=0;k<8;k++){el('text',{class:'g-ax',x:OX+C*k+C/2,y:OY+C*8+17},svg).textContent=k;
+    el('text',{class:'g-ax',x:OX-12,y:OY+C*(7-k)+C/2+4.5},svg).textContent=k;}
+  el('text',{class:'g-ax v',x:OX+C*8-4,y:OY+C*8+30},svg).textContent='x';
+  el('text',{class:'g-ax v',x:7,y:OY+14},svg).textContent='y';
+  placeTok(g,0);return g;}
+function placeTok(g,i){g.tokAt=i;g.tok.style.transform=`translate(${cx(i)-C/2}px,${cy(i)-C/2}px)`;}
+function moveTok(g,a,b){placeTok(g,b);const dx=Math.sign(X(b)-X(a))||(a===b?0:(Y(b)>Y(a)?1:-1));
+  g.bot.style.setProperty('--lx',(Math.sign(X(b)-X(a))*1.6)+'px');g.bot.style.setProperty('--lyy',(-Math.sign(Y(b)-Y(a))*1.6)+'px');
+  if(a!==b)roll(g.bot,dx);else{g.bot.style.setProperty('--lean','-7deg');setTimeout(()=>g.bot.style.setProperty('--lean','7deg'),130);setTimeout(()=>g.bot.style.setProperty('--lean','0deg'),270);}}
+function outline(F){let d='';for(const i of F){const x=X(i),y=Y(i),l=OX+C*x,t=OY+C*(7-y);
+  if(y===7||!F.has(i+8))d+=`M${l} ${t}h${C}`;if(y===0||!F.has(i-8))d+=`M${l} ${t+C}h${C}`;
+  if(x===0||!F.has(i-1))d+=`M${l} ${t}v${C}`;if(x===7||!F.has(i+1))d+=`M${l+C} ${t}v${C}`;}return d;}
+function draw(g,v){
+  g.svg.classList.toggle('showbad',!!v.bad);
+  for(const i of ALL){g.cells[i].classList.toggle('in',!!(v.fence&&v.fence.has(i)));
+    g.dots[i].classList.toggle('on',v.dots.has(i));
+    g.dots[i].style.transitionDelay=v.delay?(v.delay.get(i)||0)*60+'ms':'0ms';}
+  g.fence.setAttribute('d',v.fence?outline(v.fence):'');
+  const key=JSON.stringify(v.edges||[])+(v.delay?1:0);
+  if(key!==g.ekey){g.ekey=key;g.edges.textContent='';
+    for(const [a,b,cls] of v.edges||[]){if(Math.abs(X(a)-X(b))+Math.abs(Y(a)-Y(b))!==1)continue;
+      const dx=Math.sign(X(b)-X(a)),dy=-Math.sign(Y(b)-Y(a));
+      const ln=el('line',{class:'g-edge '+(cls||''),x1:cx(a)+dx*11,y1:cy(a)+dy*11,x2:cx(b)-dx*11,y2:cy(b)-dy*11,
+        'marker-end':`url(#mk-${cls==='faint'?'faint':cls==='dash'?'dash':'navy'})`},g.edges);
+      if(v.delay&&cls==='faint'&&!RM){ln.style.opacity=0;ln.style.transition='opacity .3s '+(v.delay.get(a)||0)*60+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>ln.style.opacity=1));}}}
+  const r=v.ring,rk=r?r.s+'>'+r.t:'';
+  g.ring.setAttribute('visibility',r?'visible':'hidden');g.arrow.setAttribute('visibility',r&&r.t!=null&&r.t!==r.s?'visible':'hidden');
+  if(r){g.ring.setAttribute('cx',cx(r.s));g.ring.setAttribute('cy',cy(r.s));
+    if(rk!==g.rk){g.ring.classList.remove('pulse');void g.ring.getBoundingClientRect();g.ring.classList.add('pulse');}
+    if(r.t!=null&&r.t!==r.s){const dx=Math.sign(X(r.t)-X(r.s)),dy=-Math.sign(Y(r.t)-Y(r.s));
+      g.arrow.setAttribute('x1',cx(r.s)+dx*17);g.arrow.setAttribute('y1',cy(r.s)+dy*17);g.arrow.setAttribute('x2',cx(r.t)-dx*5);g.arrow.setAttribute('y2',cy(r.t)-dy*5);}}
+  g.rk=rk;
+  if(v.tok!=null&&g.tokAt!==v.tok)placeTok(g,v.tok);
+}
+function sweep(g){g.sweep.classList.remove('go');void g.sweep.getBoundingClientRect();g.sweep.classList.add('go');}
+const GA=makeGrid($('#gridA'),'The 64 states of the circuit. x runs across, y runs up.');
+const GC=makeGrid($('#gridC'),'The 64 states, with the candidate invariant.');
+
+/* ---------- scene one: ticking ---------- */
+function renderA(){
+  const R=REACH[+S.bug];
+  draw(GA,{bad:S.bad,dots:S.flood?R.set:S.visited,delay:S.flood?R.dist:null,
+    edges:[...(S.flood?R.edges:[]),...S.trail.map(e=>[e[0],e[1],''])],tok:S.cur});
+  const reg=(n,v)=>`<span><i>${n}</i>${[4,2,1].map(b=>`<b class="${v&b?'on':''}"></b>`).join('')}</span>`;
+  $('#regs').innerHTML=reg('x',X(S.cur))+reg('y',Y(S.cur));
+}
+function tick(u){
+  const a=S.cur,b=nxt(a,u,S.bug);S.cur=b;
+  if(b!==a){S.visited.add(b);if(!S.trail.some(e=>e[0]===a&&e[1]===b))S.trail.push([a,b]);}
+  renderA();moveTok(GA,a,b);
+  const here=P(b);
+  if(isBad(b)){say('A',a===b?'I am stuck in a bad state. Send me back to (0, 0).':`${P(a)} → ${here}. A bad state. That run is an error trace.`,'worried',a===b?$('#rst'):null);return;}
+  if(X(b)>Y(b)){say('A',`x is above y now. From here y only counts down. ${here}.`,'worried');return;}
+  if(S.step==='a4'&&!S.bug&&++S.badTicks>=5){S.badTicks=0;say('A','No luck. x never gets above y.','thinking');return;}
+  if(a===b)say('A',u?`y is already 7. I stay at ${here}.`:`x is not below y, so I stay at ${here}.`,'thinking');
+  else if(X(b)<X(a))say('A',`7 + 1 wraps around to 0. ${here}.`,'worried');
+  else say('A',u?`u = 1, so y goes up. ${here}.`:`u = 0, so x goes up. ${here}.`);
+}
+$('#t0').onclick=()=>{unNudge($('#t0'));unNudge($('#t1'));tick(0);};
+$('#t1').onclick=()=>{unNudge($('#t0'));unNudge($('#t1'));tick(1);};
+$('#rst').onclick=e=>{unNudge(e.currentTarget);const a=S.cur;S.cur=0;renderA();moveTok(GA,a,0);say('A','Back at (0, 0).');};
+function setBug(v){
+  S.bug=v;S.cur=0;S.visited=new Set([0]);S.trail=[];S.badTicks=0;
+  $$('.js-bug').forEach(b=>b.setAttribute('aria-pressed',v));
+  $$('.js-op').forEach(o=>o.textContent=v?'ulte':'ult');
+  buildCode();renderA();placeTok(GA,0);
+}
+$$('.js-bug').forEach(b=>b.onclick=()=>{unNudge(b);setBug(!S.bug);
+  if(S.step&&S.step[0]==='a')say('A',S.bug?(S.flood?'Now I can reach all 64 squares, the bad ones too. Tick with u = 0.':'One symbol changed. Tick with u = 0.'):'Fixed. Back at (0, 0).',S.bug?'worried':'happy',S.bug?$('#t0'):null);
+  else enterStep(S.step);});
+
+/* ---------- translate: the real files ---------- */
+const BT=[[1,'sort bitvec 1','BitVec 1','the type of one bit'],[2,'sort bitvec 3','BitVec 3','the type of a 3-bit number'],
+[3,'zero 2','0#3','the number 0'],[4,'one 2','1#3','the number 1'],[5,'ones 2','7#3','all three bits set, so 7'],
+[6,'state 2 x','structure St where\n  x : BitVec 3','my register x'],[7,'state 2 y','structure St where\n  y : BitVec 3','my register y'],
+[8,'init 2 6 3','def init (s : St) : Prop :=\n  s.x = (0#3)','x starts at 0',[6,3]],[9,'init 2 7 3','def init (s : St) : Prop :=\n  s.y = (0#3)','y starts at 0',[7,3]],
+[10,'input 1 u','structure In where\n  u : BitVec 1','my input bit u'],
+[11,'ulte 1 6 7','let n11 : BitVec 1 := (BitVec.ofBool (BitVec.ule s.x s.y))','x ≤ y',[6,7]],
+[12,'ult 1 7 5','let n12 : BitVec 1 := (BitVec.ofBool (BitVec.ult s.y (7#3)))','y < 7',[7,5]],
+[13,'add 2 7 4','let n13 : BitVec 3 := s.y + (1#3)','y + 1',[7,4]],
+[14,'ult 1 6 7','let n14 : BitVec 1 := (BitVec.ofBool (BitVec.ult s.x s.y))','the guard x < y. My bug switch changes this one word',[6,7]],
+[15,'add 2 6 4','let n15 : BitVec 3 := s.x + (1#3)','x + 1',[6,4]],
+[16,'eq 1 7 3','let n16 : BitVec 1 := (BitVec.ofBool (s.y == (0#3)))','y = 0',[7,3]],
+[17,'sub 2 7 4','let n17 : BitVec 3 := s.y - (1#3)','y − 1',[7,4]],
+[18,'ite 2 12 13 7','let n18 : BitVec 3 := (if n12 = 1#1 then n13 else s.y)','if y < 7 then y + 1, else y',[12,13,7]],
+[19,'ite 2 10 18 7','let n19 : BitVec 3 := (if i.u = 1#1 then n18 else s.y)','if u = 1 then line 18, else y',[10,18,7]],
+[20,'ite 2 16 7 17','let n20 : BitVec 3 := (if n16 = 1#1 then s.y else n17)','if y = 0 then y, else y − 1',[16,7,17]],
+[21,'ite 2 11 19 20','let n21 : BitVec 3 := (if n11 = 1#1 then n19 else n20)','my next y. The marked lines feed into it',[11,19,20]],
+[22,'ite 2 14 15 6','let n22 : BitVec 3 := (if n14 = 1#1 then n15 else s.x)','if x < y then x + 1, else x',[14,15,6]],
+[23,'ite 2 10 6 22','let n23 : BitVec 3 := (if i.u = 1#1 then s.x else n22)','if u = 1 then x, else line 22',[10,6,22]],
+[24,'ite 2 11 23 6','let n24 : BitVec 3 := (if n11 = 1#1 then n23 else s.x)','my next x. The marked lines feed into it',[11,23,6]],
+[25,'next 2 6 24','def next (s : St) (i : In) : St :=\n  …\n  ⟨n24, n21⟩','after a tick, x is line 24',[6,24]],
+[26,'next 2 7 21','def next (s : St) (i : In) : St :=\n  …\n  ⟨n24, n21⟩','after a tick, y is line 21',[7,21]],
+[27,'not 1 11','let n27 : BitVec 1 := ~~~n11','not (x ≤ y), so x > y',[11]],
+[28,'and 1 27 16','let n28 : BitVec 1 := n27 &&& n16','x > y and y = 0',[27,16]],
+[29,'bad 28','def badAt (s : St) (i : In) : Prop :=\n  …\n  n28 = 1#1','which of my states are bad',[28]]];
+let selLine=14,tour=0;
+function btLine(r){let [n,src,lean,mean,deps]=r;
+  if(S.bug&&n===14){src='ulte 1 6 7';lean=lean.replace('BitVec.ult','BitVec.ule');mean='the guard, with my bug: x ≤ y';}
+  if(S.bug&&n===22)mean='if x ≤ y then x + 1, else x';
+  return {n,src,lean,mean,deps:deps||[]};}
+function buildCode(){const host=$('#code');host.textContent='';
+  const f=document.createElement('div');f.className='fname';f.textContent=(S.bug?'ctr_w3_bug':'ctr_w3')+'.btor2';host.appendChild(f);
+  const cur=btLine(BT[selLine-1]);
+  for(const r of BT){const l=btLine(r),b=document.createElement('button');
+    b.innerHTML=`<span class="n">${l.n}</span><span></span>`;b.lastChild.textContent=l.src;
+    if(l.n===selLine)b.className='sel';else if(cur.deps.includes(l.n))b.className='dep';
+    b.setAttribute('aria-pressed',l.n===selLine);b.onclick=()=>{clearInterval(tour);pickLine(l.n);};host.appendChild(b);}
+  const o=document.createElement('div');o.className='leanout';o.textContent=cur.lean;host.appendChild(o);
+  return cur;}
+function pickLine(n){selLine=n;const cur=buildCode();say('C',`Line ${n}: ${cur.mean}.`,n===14?'thinking':'neutral');}
+
+/* ---------- scene three: the proof ---------- */
+const checkEls=$$('#checks li');
+function marks(st){st.forEach((s,k)=>checkEls[k].className=s);}
+const freshV=()=>({screen:'grid',fence:null,dots:true,ring:null,dash:[],tok:0,paint:false});
+function renderC(){const v=S.V;
+  $$('#screenC>*').forEach(e=>e.classList.toggle('show',e.dataset.v===v.screen));
+  draw(GC,{bad:true,fence:v.fence,dots:v.dots?REACH[+S.bug].set:new Set(),ring:v.ring,edges:v.dash,tok:v.tok});
+  GC.svg.classList.toggle('paint',v.paint);GC.svg.setAttribute('tabindex',v.paint?'0':'-1');}
+function verdict(F,talk){
+  const r=check(F,S.bug),R=REACH[+S.bug].set;
+  marks([r.o1?'no':'ok',r.o2?'no':'ok',r.o3?'no':'ok']);
+  S.V.ring=r.o1?{s:0}:r.o2?{s:r.o2.s,t:r.o2.t}:r.o3?{s:r.o3.s}:null;
+  if(!talk)return r;
+  if(r.o1)say('C','My start square, (0, 0), is outside the fence.','worried');
+  else if(r.o2)say('C',R.has(r.o2.s)?`From ${P(r.o2.s)}, one tick takes me out, to ${P(r.o2.t)}.`:`${P(r.o2.s)} → ${P(r.o2.t)} leaves the fence. I never get to ${P(r.o2.s)}, but it counts.`,isBad(r.o2.t)?'worried':'thinking');
+  else if(r.o3)say('C',`The bad square ${P(r.o3.s)} is inside the fence.`,'worried');
+  else say('C',"All three hold. I can't get out, and nothing bad is in here.",'happy');
+  return r;}
+function loopAt(k){const ex=new Set();for(let j=0;j<k;j++)REAL[j].cut.forEach(i=>ex.add(i));return new Set(ALL.filter(i=>!ex.has(i)));}
+function type(node,text,my){if(RM){node.textContent=text;return Promise.resolve(true);}
+  node.textContent='';let k=0;return new Promise(res=>{const id=setInterval(()=>{if(my!==seq){clearInterval(id);res(false);return;}
+    k+=2;node.textContent=text.slice(0,k);if(k>=text.length){clearInterval(id);res(true);}},18);});}
+const QUOTE='“The invariant is x ≤ y (unsigned). It holds initially, every step preserves it, and it excludes the bad states. I worked this out by hand; I have not run it through Lean.”';
+const mono=t=>$('#mono').textContent=t;
+const verdictEl=$('#verdict');
+function setVerdict(v){verdictEl.hidden=!v;if(v){verdictEl.className='verdict '+v;verdictEl.textContent=v;}}
+const P70=P(I(7,0));
+const STEP={
+  a1(){S.flood=false;S.bad=false;$('#dockA').classList.add('off');renderA();say('A',"That's me, at (0, 0).");},
+  a2(){S.flood=false;S.bad=false;$('#dockA').classList.remove('off');renderA();say('A','Tick my clock.','neutral',$('#t1'));},
+  a3(){S.flood=true;S.bad=false;$('#dockA').classList.remove('off');renderA();say('A',S.bug?'With my bug on, I can reach all 64.':'36 of 64. In every one of them, x ≤ y.',S.bug?'worried':'happy');},
+  a4(){S.flood=true;S.bad=true;S.badTicks=0;$('#dockA').classList.remove('off');renderA();say('A','Try to walk me onto a hatched square.','neutral',$('#t0'));},
+  a5(){S.flood=true;S.bad=true;$('#dockA').classList.remove('off');renderA();
+    say('A',S.bug?'My bug is on. Tick with u = 0.':'Flip my bug switch.','neutral',S.bug?$('#t0'):$('#sA .js-bug'));},
+  c1(){S.V.fence=preset('none');marks(['','','']);say('C','No fence yet.','thinking');},
+  c2(){S.V.fence=preset('yne0');verdict(S.V.fence,true);},
+  c3(){S.V.fence=preset('x0');verdict(S.V.fence,true);},
+  c4(){S.V.fence=preset('notbad');verdict(S.V.fence,true);},
+  c5(){S.V.fence=preset('xley');verdict(S.V.fence,true);},
+  c6(){S.V.fence=S.user;S.V.paint=true;$('#bReset').hidden=false;verdict(S.user,false);say('C','Tap a square. See what breaks.','neutral');},
+  c7(){S.V.screen='venn';marks(['ok','ok','ok']);say('C','Reach sits inside Inv. Inv stays clear of everything that leads to Bad.','happy');},
+  d1(){S.V.screen='code';pickLine(14);
+    if(!RM){const order=[6,7,10,24,21,29,14];let k=0;tour=setInterval(()=>{if(S.step!=='d1'){clearInterval(tour);return;}pickLine(order[k++%order.length]);},2600);}},
+  async d2(my){S.V.screen='answer';$('#invdef').style.opacity=0;say('C','It guesses. It says so itself.','thinking');
+    if(await type($('#quote'),QUOTE,my))$('#invdef').style.opacity=1;},
+  async d3(my){S.V.fence=preset('xley');const cur=['','',''];marks(cur);say('C','Lean asks about every square, dot or no dot.','thinking');
+    for(let k=0;k<3;k++){renderC();sweep(GC);if(!(await wait(900,my)))return;cur[k]='ok';marks(cur);}
+    say('C',"UNSAT, three times. Lean checked the solver's certificates.",'proud');},
+  async d4(my){S.V.fence=preset('all');S.V.dots=false;marks(['','','']);say('C','Every square is in the fence now.','thinking');renderC();sweep(GC);
+    if(!(await wait(900,my)))return;
+    marks(['ok','ok','no']);S.V.ring={s:I(7,0)};renderC();
+    mono('error: The prover found a counterexample, consider the following assignment:\ny = 0#3   x = 7#3');
+    say('C',`Lean names ${P70}. It cannot see my dots.`,'worried');},
+  async d5(my){const V=S.V;V.fence=preset('all');V.ring={s:I(7,0)};marks(['ok','ok','no']);
+    if(S.bug){say('C',`Is there a run to ${P70}? Watch.`,'worried');renderC();
+      for(const u of US){if(!(await wait(170,my)))return;const a=V.tok;V.tok=nxt(a,u,true);moveTok(GC,a,V.tok);}
+      if(!(await wait(300,my)))return;setWalk(7);
+      mono('inputs u: '+US.join(' ')+'\nctr_w3_bug: unsafe after 1 round(s), 2.3s');
+      say('C',`19 ticks, and I am on ${P70}. Lean replays the run: unsafe.`,'worried');setVerdict('unsafe');return;}
+    say('C','Working backwards from (7, 0)…','thinking');renderC();
+    for(let y=1;y<=6;y++){if(!(await wait(140,my)))return;V.dash=[...V.dash,[I(7,y),I(7,y-1),'dash']];renderC();}
+    if(!(await wait(650,my)))return;
+    V.dash=[];V.ring=null;V.fence=loopAt(1);marks(['','','']);renderC();mono(roundLine(1));
+    say('C','I can never get there. That whole column is out.','happy');},
+  async d6(my){const V=S.V;
+    if(S.bug){unsafeView();return;}
+    V.fence=loopAt(1);marks(['','','']);mono(roundLine(1));say('C','Round 2.','thinking');renderC();
+    if(!(await wait(700,my)))return;
+    for(let k=2;k<=5;k++){setWalk(3);sweep(GC);if(!(await wait(520,my)))return;
+      setWalk(4);marks(['ok','ok','no']);V.ring={s:REAL[k-1].s};renderC();say('C',`Round ${k}: Lean names ${P(REAL[k-1].s)}.`,'worried');
+      if(!(await wait(620,my)))return;setWalk(5);if(!(await wait(380,my)))return;
+      setWalk(6);V.ring=null;V.fence=loopAt(k);marks(['','','']);renderC();mono(roundLine(k));say('C','Not reachable either. Cut.','thinking');
+      if(!(await wait(520,my)))return;}
+    setWalk(3);sweep(GC);if(!(await wait(700,my)))return;
+    marks(['ok','ok','ok']);setWalk(7);mono('ctr_w3: safe after 6 round(s), 10.1s');say('C','Round 6: nothing left to name.','proud');setVerdict('safe');$('#bReplay').hidden=false;},
+  d7(){if(S.bug){unsafeView();return;}
+    S.V.fence=loopAt(5);marks(['ok','ok','ok']);mono('ctr_w3: safe after 6 round(s), 10.1s');say('C',"Proved: I'm safe.",'proud');setVerdict('safe');},
+  f1(){showChart('cactus');drawLines(true);hideOurs();},
+  f2(){showChart('cactus');drawLines(false);ride();},
+  f3(){showChart('duel');$('#duel').classList.remove('dim');},
+  f4(){showChart('duel');$('#duel').classList.add('dim');},
+  f5(){showChart('plateau');}
+};
+function unsafeView(){const V=S.V;V.fence=preset('all');V.ring={s:I(7,0)};V.tok=I(7,0);marks(['ok','ok','no']);setWalk(7);
+  mono('ctr_w3_bug: unsafe after 1 round(s), 2.3s');say('C','With my bug on, round 1 ended it: unsafe, with an error trace.','worried');setVerdict('unsafe');}
+const WALK={d1:1,d2:2,d3:3,d4:4,d5:5,d6:6,d7:7};
+function enterStep(id){
+  const my=++seq;clearInterval(tour);
+  if(!id||!STEP[id])return;
+  if(id[0]==='c'||id[0]==='d'){
+    if(S.bug&&!(id==='d5'||id==='d6'||id==='d7'))setBug(false);
+    S.V=freshV();$('#bReset').hidden=true;$('#bReplay').hidden=true;mono('');setVerdict(null);
+    setWalk(WALK[id]||0);
+    $('#checks').style.visibility=(id==='d1'||id==='d2')?'hidden':'visible';
+    const p=STEP[id](my);renderC();return p;}
+  STEP[id](my);
+}
+function fenceEdit(i,mode){const F=S.user,has=F.has(i),want=mode==null?!has:mode;if(want===has)return has;
+  want?F.add(i):F.delete(i);verdict(F,true);renderC();return want;}
+let drag=null,skipClick=false,kb=0;
+GC.hits.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag=fenceEdit(+e.target.dataset.i);skipClick=true;});
+GC.hits.addEventListener('pointerover',e=>{if(drag!==null&&e.buttons&1)fenceEdit(+e.target.dataset.i,drag);});
+addEventListener('pointerup',()=>{drag=null;});
+GC.hits.addEventListener('click',e=>{if(skipClick){skipClick=false;return;}fenceEdit(+e.target.dataset.i);});
+const kbdPos=()=>{GC.kbd.setAttribute('x',cx(kb)-C/2+2);GC.kbd.setAttribute('y',cy(kb)-C/2+2);};kbdPos();
+GC.svg.addEventListener('keydown',e=>{if(!S.V.paint)return;const k=e.key,x=X(kb),y=Y(kb);
+  if(k==='ArrowRight'&&x<7)kb++;else if(k==='ArrowLeft'&&x>0)kb--;else if(k==='ArrowUp'&&y<7)kb+=8;else if(k==='ArrowDown'&&y>0)kb-=8;
+  else if(k===' '||k==='Enter')fenceEdit(kb);else return;e.preventDefault();kbdPos();});
+$('#bReset').onclick=()=>{S.user=preset('xley');S.V.fence=S.user;verdict(S.user,true);renderC();};
+$('#bReplay').onclick=()=>enterStep('d6');
+
+/* ---------- scene two: the sea of states ---------- */
+const sea=$('#sea'),sctx=sea.getContext('2d');
+const KEYS=[[0,6],[.05,6],[.25,16],[.5,128],[.56,128],[.75,442],[1,442]];
+const bitsAt=p=>{for(let k=1;k<KEYS.length;k++)if(p<=KEYS[k][0]){const [p0,b0]=KEYS[k-1],[p1,b1]=KEYS[k];const t=(p-p0)/(p1-p0||1);return b0+(b1-b0)*(t*t*(3-2*t));}return 442;};
+const NAMES={6:'ctr_w3',16:'ctr_w8',128:'ctr_w64',442:'rast_p17'};
+let lastBits=-1;
+function drawSea(p){
+  const b=bitsAt(p),bi=Math.round(b);
+  if(bi!==lastBits){lastBits=bi;const n=(2n**BigInt(bi)).toString(),g=n.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    const box=$('.count'),bw=box.clientWidth,bh=innerHeight*(mq.matches?.4:.36);
+    const f=clamp(Math.sqrt(bw*bh/(g.length*.75)),15,mq.matches?72:150);
+    $('#cnum').style.fontSize=f+'px';$('#cnum').textContent=g;
+    $('#cpow').innerHTML=`2<sup>${bi}</sup> states`+(n.length>9?` · ${n.length} digits`:'');$('#cwho').textContent=NAMES[bi]||'';}
+  const dpr=Math.min(devicePixelRatio||1,2),W=sea.clientWidth,H=sea.clientHeight;
+  if(sea.width!==Math.round(W*dpr)||sea.height!==Math.round(H*dpr)){sea.width=Math.round(W*dpr);sea.height=Math.round(H*dpr);}
+  const c=sctx,st=getComputedStyle(sea),ink=st.getPropertyValue('--navy').trim(),gold=st.getPropertyValue('--gold').trim();
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  const m=mq.matches,lam=RM?0:(b-6)/6,S0=Math.min(W*(m?.8:.42),H*(m?.42:.5)),x0=m?W*.1:W*.5,y0=H*(m?.78:.86);
+  const fade=clamp(1.15-lam/14,.28,1),out=clamp(lam*1.6,0,1);
+  /* nested grids: each family is 8 times coarser than the last, so each level holds 64 times more squares */
+  for(let k=Math.floor(lam)-2;k<=Math.floor(lam)+4;k++){
+    const sp=S0/8*Math.pow(8,k-lam);if(sp<5||sp>Math.max(W,H)*2)continue;
+    c.globalAlpha=clamp((sp-5)/40,0,1)*out*fade*.5;c.strokeStyle=ink;c.lineWidth=sp>120?1.4:1;c.beginPath();
+    for(let x=x0-Math.ceil(x0/sp)*sp;x<=W;x+=sp){c.moveTo(Math.round(x)+.5,0);c.lineTo(Math.round(x)+.5,H);}
+    for(let y=y0-Math.ceil(y0/sp)*sp;y<=H;y+=sp){c.moveTo(0,Math.round(y)+.5);c.lineTo(W,Math.round(y)+.5);}
+    c.stroke();}
+  /* my own 64 squares, shrinking into the corner */
+  const s=S0*Math.pow(8,-lam),hs=Math.max(s,4);
+  if(s>26){const q8=s/8,a=clamp((s-26)/60,0,1);
+    c.globalAlpha=.5*a;c.strokeStyle=ink;c.lineWidth=1;c.beginPath();
+    for(let k=1;k<8;k++){c.moveTo(x0+k*q8,y0-s);c.lineTo(x0+k*q8,y0);c.moveTo(x0,y0-k*q8);c.lineTo(x0+s,y0-k*q8);}
+    c.stroke();
+    c.globalAlpha=a;c.fillStyle=ink;
+    for(const i of REACH[0].set){c.beginPath();c.arc(x0+(X(i)+.5)*q8,y0-(Y(i)+.5)*q8,Math.max(1,q8*.11),0,7);c.fill();}
+    c.strokeStyle=gold;c.lineWidth=1;c.beginPath();
+    for(let x=1;x<8;x++)for(let t=0;t<4;t++){const q=(t+.5)*q8/4;c.moveTo(x0+x*q8+q,y0);c.lineTo(x0+x*q8,y0-q);c.moveTo(x0+x*q8+q8,y0-q);c.lineTo(x0+x*q8+q,y0-q8);}
+    c.stroke();}
+  c.globalAlpha=1;c.strokeStyle=gold;c.fillStyle=gold;c.lineWidth=s>26?2:1.5;
+  if(s>8)c.strokeRect(x0,y0-hs,hs,hs);else c.fillRect(x0-1,y0-hs-1,hs+2,hs+2);
+  if(s<S0*.45){c.globalAlpha=clamp((S0*.45-s)/40,0,1);c.font='italic 18px '+st.getPropertyValue('--serif');c.fillText('my 64 squares',x0+Math.max(hs,6)+10,y0-Math.max(hs,6)-8);c.globalAlpha=1;}
+}
+function seaScroll(){const r=$('#sB').getBoundingClientRect(),vh=innerHeight;
+  if(r.bottom<0||r.top>vh)return;drawSea(clamp(-r.top/(r.height-vh),0,1));}
+
+/* ---------- charts. Data: official HWMCC 2025 results for our 65 designs; Leanify from table.csv ---------- */
+/* Each solver: sorted times (s) of the designs it proved (result "unsat"). */
+const COMP={"ric3 (word-level)":[0.1,0.1,0.1,0.1,0.4,0.4,0.4,1.6,3.4,3.7,4.2,5.9,8.1,9.2,10.1,11.2,12.3,13.5,27.7,31.2,45.8,60.2,105.2,112.1,256.6,342.9,379.3,411.0,668.3,1365.5,1691.2],
+"btor2-select (word-level)":[2.9,3.1,3.2,3.6,3.6,3.6,3.6,3.7,20.3,20.5,27.0,173.3,192.8,200.1,374.3,398.5,548.1,866.9,3594.8],
+"supercar (word-level)":[0.6,0.6,0.6,1.1,2.1,3.6,8.7,8.7,10.1,10.1,11.3,63.4,89.3,95.1,161.4,493.5,577.3,594.6,1183.1,1479.8],
+"avr (word-level)":[0.2,0.3,0.3,0.4,0.5,0.6,1.4,1.5,1.5,6.6,6.6,6.9,30.2,31.2,31.3,56.8,141.1,442.7,611.9,853.9,2383.8],
+"ic3-ng (word-level)":[0.1,0.2,0.2,0.2,0.9,2.8,6.1,23.2,29.4,35.4,56.4,566.1],
+"pono (word-level)":[0.2,0.3,0.3,0.4,0.5,5.6,9.3,17.2,32.3,37.3,63.9,253.1,521.9,566.6],
+"btormc (word-level)":[0.1,0.5,2.4,3.0,4.7,23.9,38.1],
+"aic3 (bit-level)":[0.0,0.0,0.0,0.0,0.3,0.3,0.5,2.0,2.1,2.2,2.2,2.7,2.7,4.8,8.1,23.7,31.7,33.3,53.0,88.1,100.8,107.9,114.0,333.4,371.5,497.1,684.6,709.5,724.5,757.7,1239.0,2720.0],
+"ric3-multi (bit-level)":[0.1,0.1,0.1,0.1,0.3,0.4,0.9,2.7,3.2,3.3,9.5,10.5,14.0,18.2,25.1,26.4,45.1,60.4,64.0,97.9,99.0,102.6,131.9,143.0,226.1,297.6,431.4,550.8,582.2,826.7,1102.8,1178.0],
+"ric3 (bit-level)":[0.0,0.1,0.1,0.1,0.3,0.4,0.8,1.8,3.0,3.1,3.1,3.7,5.6,6.0,8.7,11.1,11.2,13.6,16.4,31.2,47.9,76.4,87.1,134.8,240.8,290.6,542.1,552.8,577.5,623.9,671.8,793.8,1242.1,1604.6,3094.0],
+"avy (bit-level)":[0.2,0.3,0.3,0.6,1.9,4.0,6.8,7.5,8.9,15.9,47.6,83.7,255.4,292.1,402.6,411.7,502.0,526.7,594.9,733.2,785.8,1091.4,1829.6,1877.1,2371.6,2437.0,2977.1],
+"super-prove (bit-level)":[0.3,0.4,0.4,0.6,1.0,2.0,3.2,7.6,7.8,8.5,10.0,11.3,57.5,94.6,118.1,123.2,129.6,139.4,181.1,191.1,223.6,238.5,240.2,315.3,411.0,800.3,1241.6,1528.1,3378.4],
+"supercar (bit-level)":[0.6,0.6,0.6,1.1,2.1,3.1,8.1,9.1,10.1,10.6,11.1,32.2,39.2,84.8,196.2,233.0,239.3,445.3,761.6,1016.8,1245.2,1384.7,1857.4,3318.1],
+"voiraig (bit-level)":[0.0,0.1,1.3,3.9,32.8,65.6,107.1,336.3],
+"ncip (bit-level)":[0.1,0.1,0.1,0.9,7.4,200.6,445.6,2281.0]};
+/* The 15 designs Leanify proved: name, Leanify s, fastest competition s (null: none proved it). */
+const OURS=[["gen22",11.9,0.0],["a16_p38",29.8,0.0],["cal28",36.0,0.0],["qspiflash_p120",82.6,0.0],["gen68",28.5,0.1],["example_246_miter",40.8,0.3],["Problem10_label21",83.3,0.3],
+["rast_p16",114.6,0.3],["counter_bit_width_small",83.4,8.1],["gcd_bit_width_large",104.7,10.0],["pals_opt_floodmax_4",274.3,23.9],["rast_p20",159.5,100.8],["diffeq",157.9,240.8],["rast_p14",151.4,552.8],["rast_p17",129.3,null]];
+const OT=OURS.map(r=>r[1]).sort((a,b)=>a-b);
+const tip=$('#tip'),rider=$('#rider');
+let CH=null,rode=false;
+const CAPT=[$('#capt').textContent,'Recorded Leanify runs on ctr_w8, ctr_w16, ctr_w32 and ctr_w64. Times include the language model.'];
+function showChart(id){$$('#charts>svg').forEach(s=>s.classList.toggle('show',s.id===id));$('#capt').textContent=CAPT[+(id==='plateau')];if(id!=='cactus')rider.style.opacity=0;tip.style.opacity=0;}
+const lg=v=>Math.log10(Math.max(v,.05));
+function buildCharts(){
+  const box=$('#charts'),W=box.clientWidth,H=box.clientHeight,m=mq.matches;
+  if(!W||!H)return;
+  /* cactus */
+  {const svg=$('#cactus');svg.textContent='';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+   const L=m?40:52,Rr=m?10:26,T=50,B=42,xs=n=>L+(W-L-Rr)*n/36,ys=t=>T+(H-T-B)*(1-(lg(t)-lg(.05))/(lg(3600)-lg(.05)));
+   el('text',{class:'ttl',x:0,y:14},svg).textContent='time to a proof, seconds';
+   for(const t of[.1,1,10,100,1000]){el('line',{class:'gl',x1:L,x2:W-Rr,y1:ys(t),y2:ys(t)},svg);el('text',{x:L-8,y:ys(t)+4,'text-anchor':'end'},svg).textContent=t;}
+   for(const n of[0,10,20,30]){el('text',{x:xs(n),y:H-B+18,'text-anchor':'middle'},svg).textContent=n;}
+   el('text',{class:'ttl',x:W-Rr,y:H-4,'text-anchor':'end'},svg).textContent='designs proved, of 65';
+   el('line',{class:'ref',x1:L,x2:W-Rr,y1:ys(300),y2:ys(300)},svg);el('text',{class:'lbl halo',x:W-Rr,y:ys(300)+15,'text-anchor':'end'},svg).textContent="300 s, Leanify's limit";
+   el('line',{class:'gl',x1:L,x2:W-Rr,y1:ys(3600),y2:ys(3600)},svg);el('text',{x:L+6,y:ys(3600)-6},svg).textContent='1 h, the competition limit';
+   const pts=[],lines=[];
+   for(const name in COMP){const t=COMP[name],d=t.map((v,k)=>`${k?'L':'M'}${xs(k+1).toFixed(1)} ${ys(v).toFixed(1)}`).join('');
+     const p=el('path',{class:'cl',d},svg);const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;lines.push(p);
+     t.forEach((v,k)=>pts.push({x:xs(k+1),y:ys(v),name,p,n:t.length,n300:t.filter(z=>z<=300).length}));}
+   const od=OT.map((v,k)=>`${k?'L':'M'}${xs(k+1).toFixed(1)} ${ys(v).toFixed(1)}`).join('');
+   const ours=el('path',{class:'ll',d:od},svg),olen=ours.getTotalLength();ours.style.strokeDasharray=olen;ours.style.strokeDashoffset=olen;
+   OT.forEach((v,k)=>pts.push({x:xs(k+1),y:ys(v),name:'Leanify',n:15,n300:15}));
+   const tag=el('text',{class:'lbl halo',x:xs(15)+26,y:ys(OT[14])-24,opacity:0},svg);tag.textContent='Leanify · 15';
+   const top=COMP['ric3 (bit-level)'];el('text',{class:'halo',x:xs(35)-8,y:ys(top[34])+16,'text-anchor':'end'},svg).textContent='ric3, bit-level · 35';
+   CH={svg,lines,ours,olen,tag,pts};
+   svg.onpointermove=svg.onpointerdown=e=>{const r=svg.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let best=null,bd=1e9;
+     for(const q of pts){const d=(q.x-px)**2+(q.y-py)**2;if(d<bd){bd=d;best=q;}}
+     lines.forEach(p=>p.classList.toggle('hot',!!best&&p===best.p&&bd<1600));
+     if(!best||bd>=1600){tip.style.opacity=0;return;}
+     tip.textContent=best.name==='Leanify'?'Leanify: 15 within 300 s':`${best.name}: ${best.n300} within 300 s, ${best.n} within 1 h`;
+     tip.style.left=clamp(best.x,m?120:90,W-(m?120:90))+'px';tip.style.top=best.y+'px';tip.style.opacity=1;};
+   svg.onpointerleave=()=>{tip.style.opacity=0;lines.forEach(p=>p.classList.remove('hot'));};}
+  /* duel: Leanify next to the fastest competition solver, per design */
+  {const svg=$('#duel');svg.textContent='';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+   const L=m?132:196,Rr=m?12:110,T=34,B=30,rh=(H-T-B)/15,lo=lg(.05),hi=lg(1000),xs=t=>L+(W-L-Rr)*(lg(t)-lo)/(hi-lo);
+   for(const t of[.1,1,10,100,1000]){el('line',{class:'gl',x1:xs(t),x2:xs(t),y1:T-6,y2:H-B},svg);el('text',{x:xs(t),y:H-B+17,'text-anchor':'middle'},svg).textContent=t;}
+   el('text',{class:'ttl',x:L-14,y:H-B+18,'text-anchor':'end'},svg).textContent='seconds';
+   OURS.forEach(([n,a,b],k)=>{const y=T+rh*(k+.5),win=b==null||a<b,g=el('g',{class:'row'+(win?' keep':'')},svg);
+     el('text',{class:'name',x:L-14,y:y+4,'text-anchor':'end'},g).textContent=m&&n.length>17?n.slice(0,16)+'…':n;
+     if(b!=null){el('line',{class:'link',x1:xs(a),x2:xs(b),y1:y,y2:y},g);el('circle',{class:'cd',cx:xs(b),cy:y,r:5},g);}
+     el('circle',{class:'od',cx:xs(a),cy:y,r:5.5},g);
+     if(win){el('circle',{class:'halo2',cx:xs(a),cy:y,r:10},g);
+       if(b==null)el('text',{class:'lbl',x:xs(a)-17,y:y+4,'text-anchor':'end'},g).textContent=m?'no competition proof':'no competition solver proved it';
+       else if(!m)el('text',{class:'lbl',x:xs(b)+14,y:y+4},g).textContent=(b/a).toFixed(1)+'× faster';}
+     const hit=el('rect',{x:0,y:y-rh/2,width:W,height:rh,fill:'transparent'},g);
+     hit.onpointermove=hit.onpointerdown=()=>{tip.textContent=`Leanify ${a.toFixed(1)} s · fastest competition solver ${b==null?'none':b<.05?'under 0.1 s':b.toFixed(1)+' s'}`;
+       tip.style.left=clamp(xs(a),m?150:160,W-(m?150:160))+'px';tip.style.top=(y-4)+'px';tip.style.opacity=1;};});
+   const ky=12;el('circle',{class:'od',cx:6,cy:ky,r:5},svg);el('text',{x:16,y:ky+4},svg).textContent='Leanify';
+   el('circle',{class:'cd',cx:80,cy:ky,r:5},svg);el('text',{x:90,y:ky+4},svg).textContent='fastest competition solver';
+   svg.onpointerleave=()=>tip.style.opacity=0;}
+  /* plateau: the counters */
+  {const svg=$('#plateau');svg.textContent='';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+   const D=[[8,16,11.8],[16,32,10.4],[32,64,10.9],[64,128,10.5]],L=m?40:60,Rr=m?16:60,gap=m?40:52,h1=(H-gap-88)*.56,h2=(H-gap-88)*.44,T1=40,T2=T1+h1+gap;
+   const xs=k=>L+(W-L-Rr)*(k+.5)/4,bw=Math.min(24,(W-L-Rr)/9);
+   el('text',{class:'ttl',x:0,y:14},svg).textContent='number of states, log scale';
+   D.forEach(([w,e],k)=>{const hh=h1*e/150;el('rect',{class:'bar',x:xs(k)-bw/2,y:T1+h1-hh,width:bw,height:hh,rx:3},svg);
+     const t=el('text',{class:'ttl',x:xs(k),y:T1+h1-hh-8,'text-anchor':'middle','font-size':21},svg);t.textContent='2';
+     el('tspan',{dy:-8,'font-size':14},t).textContent=e;});
+   el('line',{class:'gl',x1:L,x2:W-Rr,y1:T1+h1,y2:T1+h1},svg);
+   el('text',{class:'ttl',x:0,y:T2-14},svg).textContent='time to a Lean-checked proof, seconds';
+   const ys=t=>T2+h2*(1-t/15);
+   for(const t of[0,5,10,15]){el('line',{class:'gl',x1:L,x2:W-Rr,y1:ys(t),y2:ys(t)},svg);el('text',{x:L-8,y:ys(t)+4,'text-anchor':'end'},svg).textContent=t;}
+   el('path',{class:'ll',d:D.map(([,,t],k)=>`${k?'L':'M'}${xs(k)} ${ys(t)}`).join('')},svg);
+   D.forEach(([w,e,t],k)=>{el('circle',{class:'od',cx:xs(k),cy:ys(t),r:6,stroke:'var(--bg)','stroke-width':2},svg);
+     el('text',{class:'lbl',x:xs(k),y:ys(t)-13,'text-anchor':'middle'},svg).textContent=t.toFixed(1)+' s';
+     el('text',{class:'name',x:xs(k),y:H-22,'text-anchor':'middle'},svg).textContent=`ctr_w${w}`;
+     el('text',{x:xs(k),y:H-6,'text-anchor':'middle'},svg).textContent=m?`${2*w} bits`:`${2*w} bits of state`;});}
+  if(S.step&&S.step[0]==='f'){rode=false;enterStep(S.step);}
+}
+function drawLines(animate){if(!CH)return;CH.lines.forEach((p,k)=>{p.style.transitionDelay=(animate&&!RM?k*70:0)+'ms';p.style.strokeDashoffset=0;});}
+function hideOurs(){if(!CH)return;rode=false;CH.ours.style.strokeDashoffset=CH.olen;CH.tag.setAttribute('opacity',0);rider.style.opacity=0;}
+function ride(){if(!CH)return;const {ours,olen,tag}=CH;
+  const place=t=>{const q=ours.getPointAtLength(olen*t);rider.style.left=q.x+'px';rider.style.top=q.y+'px';ours.style.strokeDashoffset=olen*(1-t);};
+  rider.style.opacity=1;
+  if(rode||RM){place(1);tag.setAttribute('opacity',1);rode=true;return;}
+  rode=true;const my=seq,t0=performance.now(),dur=2600;rider.style.setProperty('--lean','11deg');
+  const fr=now=>{if(my!==seq){rode=false;return;}const t=clamp((now-t0)/dur,0,1),e=t*t*(3-2*t);place(e);
+    spin+=14;rider.style.setProperty('--spin',spin+'deg');
+    if(t<1)requestAnimationFrame(fr);else{rider.style.setProperty('--lean','0deg');tag.setAttribute('opacity',1);}};
+  requestAnimationFrame(fr);}
+
+/* ---------- scroll: which step is in view ---------- */
+const steps=$$('.step');
+function pick(){
+  const vh=innerHeight,m=mq.matches;let cur=null;
+  for(const s of steps){const sc=s.closest('.scene'),over=sc.classList.contains('over');
+    const ph=m&&!over?$('.pin',sc).offsetHeight:0,line=over?vh*.5:ph+(vh-ph)*(m?.55:.62);
+    if(s.getBoundingClientRect().top<=line)cur=s;}
+  const id=cur?cur.dataset.step:null;
+  if(id!==S.step){S.step=id;steps.forEach(s=>s.classList.toggle('on',s===cur));enterStep(id);}
+  seaScroll();
+}
+let raf=0;
+const onScroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;pick();});};
+addEventListener('scroll',onScroll,{passive:true});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ground();fitTitle();buildCharts();lastBits=-1;onScroll();},120);});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+$$('.reveal').forEach(e=>io.observe(e));
+
+/* ---------- cover ---------- */
+function ground(){const h=$('#ground'),n=Math.max(5,Math.round(h.offsetWidth/(h.offsetHeight||60)));
+  if(h.children.length===n)return;h.textContent='';for(let k=0;k<n;k++){const t=document.createElement('i');if(k===n-2)t.className='bad';h.appendChild(t);}}
+function fitTitle(){const h=$('.cover h1'),sp=h.firstElementChild;h.style.fontSize='';const w=sp.getBoundingClientRect().width,a=h.clientWidth;
+  if(w>a)h.style.fontSize=parseFloat(getComputedStyle(h).fontSize)*a/w*.98+'px';}
+const cov=$('#cover-leany');cov.style.setProperty('--lx','1.8px');
+const wave=()=>{cov.classList.remove('wave');void cov.getBoundingClientRect();cov.classList.add('wave');};
+cov.onclick=wave;
+if(!RM){cov.style.setProperty('--lean','10deg');cov.style.setProperty('--spin','720deg');setTimeout(()=>{cov.style.setProperty('--lean','0deg');wave();},1900);}
+
+ground();fitTitle();S.V=freshV();buildCode();renderA();STEP.c1();renderC();drawSea(0);buildCharts();pick();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitTitle();lastBits=-1;buildCharts();onScroll();});
+}
+</script>
+</body>
+</html>
