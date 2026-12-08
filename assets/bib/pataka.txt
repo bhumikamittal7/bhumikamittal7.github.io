@@ -1,0 +1,10 @@
+@article{jawalgekar2024pataka,
+  author  = {Jawalgekar, Prasad A. and Mittal, Bhumika and Ramasubramanian, K. and Thakkar, Aalok},
+  title   = {The {Pat\=ak\=a} in the {Ga\d{n}itakaumud\=\i}},
+  journal = {Ga\d{n}ita Bh\=arat\=\i},
+  volume  = {46},
+  number  = {1--2},
+  pages   = {35--62},
+  year    = {2024},
+  url     = {https://bhumikamittal.in/assets/pdf/pataka-paper.pdf}
+}
