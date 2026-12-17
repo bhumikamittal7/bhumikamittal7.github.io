@@ -345,6 +345,7 @@ ul.prose li { margin: 3px 0; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+  margin-top: 24px;
 }
 
 .area {
