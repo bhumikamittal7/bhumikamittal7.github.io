@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patākā Construction | Gaṇitakaumudī</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pataka-demo.css">
+  <script defer src="pataka-demo.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Patākā Construction</h1>
+      <p class="subtitle">Nārāyaṇa Paṇḍita, Gaṇitakaumudī Ch. 13</p>
+    </header>
+
+    <div class="controls">
+      <div class="input-group">
+        <label for="base">p (antima, base)</label>
+        <input type="number" id="base" value="3" min="2" max="12">
+      </div>
+      <div class="input-group">
+        <label for="places">q (sthāna, places)</label>
+        <input type="number" id="places" value="3" min="1" max="8">
+      </div>
+      <button class="btn btn-primary" id="build-button">Build Patākā</button>
+
+      <div class="step-controls" id="step-controls" hidden>
+        <button class="btn btn-secondary" id="previous-button">← Prev</button>
+        <input type="range" class="step-slider" id="step-slider" min="0" max="1" value="0">
+        <button class="btn btn-secondary" id="next-button">Next →</button>
+        <button class="btn btn-secondary" id="play-button">▶ Auto</button>
+        <span class="step-info" id="step-info">Step 0 / 0</span>
+      </div>
+    </div>
+
+    <div class="legend" id="legend" hidden>
+      <span class="legend-item"><span class="legend-swatch puratananka"></span> Purātanāṅka (operand)</span>
+      <span class="legend-item"><span class="legend-swatch ksepa"></span> Kṣepa (addend)</span>
+      <span class="legend-item"><span class="legend-swatch sadhya"></span> Sādhya (ceiling)</span>
+    </div>
+
+    <div class="viz-container">
+      <div class="commentary" id="commentary" hidden></div>
+      <div id="grid">
+        <div class="empty-state">
+          <p>Enter values for p and q, then click <strong>Build Patākā</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

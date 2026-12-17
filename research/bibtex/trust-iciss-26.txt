@@ -1,0 +1,10 @@
+@inproceedings{mittal2026trust,
+  author        = {Mittal, Bhumika and Thakkar, Aalok},
+  title         = {The Trust a Protocol Needs},
+  booktitle     = {International Conference on Information Systems Security (ICISS)},
+  year          = {2026},
+  eprint        = {2610.09730},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2610.09730}
+}

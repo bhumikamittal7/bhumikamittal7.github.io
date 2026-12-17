@@ -1,0 +1,47 @@
+main.lost-page { max-width: 1000px; padding-top: 64px; }
+.lost-head { text-align: center; margin-bottom: 44px; }
+.lost-head .page-title { margin-bottom: 8px; }
+.lost-head p { color: var(--ink-soft); }
+.lost-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.poem { text-align: center; }
+.poem-urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 1.35rem;
+  line-height: 2.3;
+  direction: rtl;
+  margin-bottom: 14px;
+}
+.poem-translit { font-style: italic; color: var(--ink-soft); line-height: 1.9; }
+.poem-author { color: var(--ink-soft); font-size: 0.92rem; margin-top: 10px; }
+.lost-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.lost-actions a {
+  padding: 8px 18px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.lost-actions a:hover { border-color: var(--ink-faint); }
+.lost-art { margin: 0; text-align: center; }
+.lost-art img { max-height: 420px; width: auto; margin: 0 auto; }
+.lost-art figcaption {
+  margin-top: 10px;
+  color: var(--ink-faint);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+@media (max-width: 760px) {
+  .lost-grid { grid-template-columns: 1fr; gap: 32px; }
+  .lost-art { order: -1; }
+  .lost-art img { max-height: 300px; }
+}

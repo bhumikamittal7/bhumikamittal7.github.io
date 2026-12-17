@@ -1,0 +1,369 @@
+body {
+  margin: 0;
+  background: #FFFFFF;
+}
+
+.phocus-article {
+  --ink: #1A1D21;
+  --ink-2: #4F5760;
+  --ink-3: #858D95;
+  --line: #DDE0DC;
+  --surface: #FFFFFF;
+  --phocus: #2F6DB5;
+  --phocus-soft: rgba(47,109,181,.18);
+  --naive: #D2603C;
+  --naive-soft: rgba(210,96,60,.16);
+  --lf: #2A9D8F;
+  --lp: #8A5CB8;
+  --display: "Newsreader",Georgia,serif;
+  --body: "Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans: "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 16px 72px;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.phocus-article * {
+  box-sizing: border-box;
+}
+
+.phocus-article header {
+  padding-top: 48px;
+}
+
+.phocus-article .kicker {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--phocus);
+  font-weight: 600;
+}
+
+.phocus-article h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(36px,6vw,54px);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  margin: 14px 0 18px;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.phocus-article .dek {
+  font-family: var(--display);
+  font-size: clamp(20px,2.6vw,24px);
+  line-height: 1.35;
+  color: var(--ink-2);
+  margin: 0 0 22px;
+}
+
+.phocus-article .byline {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--ink-3);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-bottom: 36px;
+}
+
+.phocus-article .byline b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.phocus-article figure {
+  margin: 36px 0;
+}
+
+.phocus-article figure.art {
+  margin: 0 0 36px;
+  text-align: center;
+}
+
+.phocus-article figure.art .rot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 462/328;
+  position: relative;
+  overflow: hidden;
+}
+
+.phocus-article figure.art .rot img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 71%;
+  height: auto;
+  transform: translate(-50%,-50%) rotate(270deg);
+  border-radius: 2px;
+}
+
+.phocus-article figcaption {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin-top: 10px;
+  text-align: left;
+}
+
+.phocus-article figure.art figcaption {
+  text-align: center;
+}
+
+.phocus-article figcaption b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.phocus-article h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(26px,3.6vw,32px);
+  line-height: 1.15;
+  margin: 48px 0 14px;
+  color: var(--ink);
+}
+
+.phocus-article p {
+  margin: 0 0 1.25em;
+}
+
+.phocus-article p.lede::first-letter {
+  font-family: var(--display);
+  font-size: 3.4em;
+  float: left;
+  line-height: .82;
+  padding: 6px 8px 0 0;
+  color: var(--ink);
+}
+
+.phocus-article .m {
+  font-style: italic;
+}
+
+.phocus-article canvas.fig {
+  display: block;
+  width: 100%;
+  height: 280px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.phocus-article .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-top: 8px;
+}
+
+.phocus-article .legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.phocus-article .sw {
+  width: 14px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.phocus-article .ref {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink-2);
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding-top: 18px;
+  line-height: 1.55;
+}
+
+.phocus-article .ref a {
+  color: var(--phocus);
+}
+
+.phocus-article .pull {
+  font-family: var(--display);
+  font-size: clamp(22px,3vw,27px);
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 34px 0;
+  padding: 0 0 0 20px;
+  border-left: 3px solid var(--phocus);
+  text-wrap: balance;
+}
+
+.phocus-article .pull .who {
+  display: block;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 8px;
+}
+
+.phocus-article .descent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--sans);
+}
+
+.phocus-article .descent li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 0 18px;
+  position: relative;
+  padding-bottom: 22px;
+}
+
+.phocus-article .descent li::before {
+  content: "";
+  position: absolute;
+  left: 47px;
+  top: 72px;
+  bottom: 2px;
+  border-left: 1.5px dashed var(--line);
+}
+
+.phocus-article .descent li:last-child::before {
+  display: none;
+}
+
+.phocus-article .descent li::after {
+  content: "";
+  position: absolute;
+  left: 43px;
+  bottom: 2px;
+  width: 0;
+  height: 0;
+  border-left: 4.5px solid transparent;
+  border-right: 4.5px solid transparent;
+  border-top: 7px solid var(--ink-3);
+}
+
+.phocus-article .descent li:last-child::after {
+  display: none;
+}
+
+.phocus-article .descent .glyph {
+  width: 96px;
+  height: 72px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.phocus-article .descent .glyph svg {
+  display: block;
+}
+
+.phocus-article .descent .glyph .eq {
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+
+.phocus-article .descent .glyph .eq sub {
+  font-style: normal;
+  font-size: 10px;
+}
+
+.phocus-article .descent .glyph code {
+  font-family: ui-monospace,"SF Mono",Menlo,monospace;
+  font-size: 8.5px;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: pre;
+  text-align: left;
+}
+
+.phocus-article .descent .txt {
+  padding-top: 2px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.phocus-article .descent .txt b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15.5px;
+  margin-bottom: 2px;
+}
+
+.phocus-article .descent .txt .bad {
+  color: var(--naive);
+  font-weight: 500;
+}
+
+.phocus-article ul.props {
+  list-style: none;
+  margin: 0 0 1.25em;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.phocus-article ul.props li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.phocus-article ul.props b {
+  font-family: var(--sans);
+  font-size: .85em;
+  font-weight: 600;
+  letter-spacing: .02em;
+  margin-right: 4px;
+}
+
+.phocus-article .pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px 12px 6px;
+}
+
+.phocus-article .pair svg {
+  flex: 1 1 260px;
+  display: block;
+  font-family: var(--sans);
+}
+
+@media (max-width:600px) {
+  .phocus-article {
+    font-size: 17.5px;
+  }
+
+  .phocus-article canvas.fig {
+    height: 220px;
+  }
+}

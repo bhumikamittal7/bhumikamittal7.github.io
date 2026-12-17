@@ -1,0 +1,7 @@
+@misc{mittal2025rtdf,
+  author       = {Mittal, Bhumika},
+  title        = {Ring Trapdoor Functions: A Lattice-Based Framework for Secure Ring Signatures},
+  howpublished = {Undergraduate thesis, Ashoka University},
+  year         = {2025},
+  url          = {https://bhumikamittal.in/research/thesis/rtdf-ugthesis-25.pdf}
+}

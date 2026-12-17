@@ -1,0 +1,19 @@
+table {
+  border-collapse: collapse;
+  margin: 0 0 1em;
+  font-size: 0.95rem;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 24px 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+th { font-weight: 500; white-space: nowrap; }
+
+ul.prose { padding-left: 1.2em; }
+ul.prose li { margin: 3px 0; }
+
+@media (max-width: 640px) {
+  th, td { padding-right: 14px; }
+}

@@ -1,0 +1,13 @@
+@article{baker2023debruijn,
+  author        = {Baker, Matthew and Mittal, Bhumika and Mouli, Haran and Tang, Eric},
+  title         = {On the Existence of Balanced Generalized de {Bruijn} Sequences},
+  journal       = {Discrete Mathematics},
+  volume        = {346},
+  number        = {9},
+  pages         = {113487},
+  year          = {2023},
+  doi           = {10.1016/j.disc.2023.113487},
+  eprint        = {2201.11863},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CO}
+}
